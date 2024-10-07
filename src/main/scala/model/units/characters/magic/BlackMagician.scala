@@ -11,8 +11,7 @@ package model.units.characters.magic
  * @param unit_id The unique identifier of the Black Magician.
  * @param mana The mana points of the Black Magician.
  */
-class BlackMagician(name: String, hp: Int, defense: Int, weight: Int, unit_id: Int, mana: Int)
-  extends MagicCharacter(name, hp, defense, weight, unit_id, mana) {
+class BlackMagician(name: String, hp: Int, defense: Int, weight: Int, unit_id: Int, mana: Int) extends MagicCharacter(name, hp, defense, weight, unit_id, mana) {
 
 }
 

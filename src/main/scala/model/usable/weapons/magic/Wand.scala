@@ -15,13 +15,7 @@ import model.units.characters.ICharacter
  * @param usable_id The unique identifier for the wand.
  * @param magic_attack The magical attack power of the wand.
  */
-class Wand(name: String,
-           attack: Int,
-           weight: Int,
-           owner: ICharacter,
-           usable_id: Int,
-           magic_attack: Int)
-  extends MagicWeapon(name, attack, weight, owner, usable_id, magic_attack) {
+class Wand(name: String, attack: Int, weight: Int, owner: ICharacter, usable_id: Int, magic_attack: Int) extends MagicWeapon(name, attack, weight, owner, usable_id, magic_attack) {
 
 }
 

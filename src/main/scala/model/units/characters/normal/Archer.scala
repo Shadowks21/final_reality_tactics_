@@ -10,7 +10,6 @@ import model.units.characters.AbstractCharacter
  * @param defense Defense of the Archer
  * @param weight  Weight of the Archer
  */
-class Archer(name: String, hp: Int, defense: Int, weight: Int, unit_id: Int)
-  extends AbstractCharacter(name, hp, defense, weight, unit_id) {
+class Archer(name: String, hp: Int, defense: Int, weight: Int, unit_id: Int) extends AbstractCharacter(name, hp, defense, weight, unit_id) {
   
 }

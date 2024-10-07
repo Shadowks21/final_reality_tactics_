@@ -10,8 +10,7 @@ package model.units.characters.magic
  * @param unit_id Unique identifier for the White Wizard.
  * @param mana Mana points of the White Wizard.
  */
-class WhiteWizard(name: String, hp: Int, defense: Int, weight: Int, unit_id: Int, mana: Int)
-  extends MagicCharacter(name, hp, defense, weight, unit_id, mana) {
+class WhiteWizard(name: String, hp: Int, defense: Int, weight: Int, unit_id: Int, mana: Int) extends MagicCharacter(name, hp, defense, weight, unit_id, mana) {
 
 }
 

@@ -13,12 +13,7 @@ import model.usable.weapons.AbstractWeapon
  * @param owner The character that currently owns the dagger.
  * @param usable_id The unique identifier for the dagger.
  */
-class Dagger(name: String,
-             attack: Int,
-             weight: Int,
-             owner: ICharacter,
-             usable_id: Int)
-  extends AbstractWeapon(name, attack, weight, owner, usable_id) {
+class Dagger(name: String, attack: Int, weight: Int, owner: ICharacter, usable_id: Int) extends AbstractWeapon(name, attack, weight, owner, usable_id) {
 
 }
 

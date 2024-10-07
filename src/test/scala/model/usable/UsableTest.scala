@@ -1,11 +1,13 @@
 package model.usable
 
-import model.units.characters.normal.Knight
-import model.usable.potions.Healing
-import model.usable.weapons.magic.Wand
-import model.usable.weapons.normal.Sword
+import model.units.characters.ICharacter
+import model.units.characters.magic.{BlackMagician, IMagicCharacter}
+import model.units.characters.normal.{Archer, Knight, Thief}
+import model.usable.potions.{Healing, MagicForce, Strength}
+import model.usable.weapons.magic.{Staff, Wand}
+import model.usable.weapons.normal.{Dagger, Sword}
 import munit.FunSuite
-import util.Json.{*,given}
+import util.Json.{*, given}
 
 /** Test for usable objects like weapons and poisons
  * 
@@ -13,9 +15,16 @@ import util.Json.{*,given}
 class UsableTest extends FunSuite {
   
   var character: Knight = new Knight("Gohan", 100, 200, 400, 6)
+  var character1: Archer = new Archer("arquero", 100, 200, 300, 10)
+  var character2: ICharacter = new Thief("ladrón", 100, 200, 300, 11)
+  var character3: IMagicCharacter = new BlackMagician("mago electrico", 100, 200, 300, 13, 500)
   var potion: Healing = new Healing("SuperPollo", 7)
+  var potion2: Strength = new Strength("I'm steve", 12)
+  var potion3: MagicForce = new MagicForce("I'm magical steve", 13)
   var weapon1: Sword = new Sword("Espada Z", 100, 100, character, 8)
-  var weapon2: Wand = new Wand("Barita", 1, 2, character, 9, 3)
+  var weapon2: Wand = new Wand("Barita", 1, 2, character1, 9, 3)
+  var weapon3: Dagger = new Dagger("daga", 1, 2, character2, 12)
+  var weapon4: Staff = new Staff("staff", 100, 200, character3, 14, 100)
   
   test("equals") {
     assert(!weapon1.equals(character))
@@ -27,6 +36,8 @@ class UsableTest extends FunSuite {
   
   test("A potion must have a name") {
     assertEquals("SuperPollo",potion.getUsableName)
+    assertEquals("I'm steve", potion2.getUsableName)
+    assertEquals("I'm magical steve", potion3.getUsableName)
   }
   
   test("A weapon must have a name, attack points, weight and an owner") {
@@ -35,6 +46,11 @@ class UsableTest extends FunSuite {
     assertEquals(100, weapon1.getWeaponWeight)
     val characterExpected: Knight = new Knight("Gohan", 100, 200, 400, 6)
     assertEquals(weapon1.getOwner, characterExpected)
+    assertEquals("daga", weapon3.getUsableName)
+    assertEquals(1, weapon3.getWeaponAttack)
+    assertEquals(2, weapon2.getWeaponWeight)
+    val Expected: ICharacter = new Thief("ladrón", 100, 200, 300, 11)
+    assertEquals(weapon3.getOwner, Expected)
   }
 
   test("In addition, a magic weapon must have mana points") {

@@ -14,13 +14,7 @@ import model.usable.weapons.AbstractWeapon
  * @param usable_id The unique identifier for the weapon.
  * @param magic_attack The magical attack power of the weapon.
  */
-abstract class MagicWeapon(name: String,
-                           attack: Int,
-                           weight: Int,
-                           owner: ICharacter,
-                           usable_id: Int,
-                           private var magic_attack: Int)
-  extends AbstractWeapon(name, attack, weight, owner, usable_id) {
+abstract class MagicWeapon(name: String, attack: Int, weight: Int, owner: ICharacter, usable_id: Int, private var magic_attack: Int) extends AbstractWeapon(name, attack, weight, owner, usable_id) {
 
   /**
    * Getter for the magical attack power of the weapon.

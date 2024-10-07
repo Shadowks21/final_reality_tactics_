@@ -14,13 +14,7 @@ import model.units.characters.ICharacter
  * @param usable_id The unique identifier for the staff.
  * @param magic_attack The magical attack power of the staff.
  */
-class Staff(name: String,
-            attack: Int,
-            weight: Int,
-            owner: ICharacter,
-            usable_id: Int,
-            magic_attack: Int)
-  extends MagicWeapon(name, attack, weight, owner, usable_id, magic_attack) {
+class Staff(name: String, attack: Int, weight: Int, owner: ICharacter, usable_id: Int, magic_attack: Int) extends MagicWeapon(name, attack, weight, owner, usable_id, magic_attack) {
 
 }
 

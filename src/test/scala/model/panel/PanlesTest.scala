@@ -1,41 +1,64 @@
 package model.panel
 
-import model.units.{Enemies, Knight, WhiteWizard}
+import model.units.Enemies
+import model.units.characters.magic.WhiteWizard
+import model.units.characters.normal.Knight
 import munit.FunSuite
+import util.Json.{*,given}
 
 
 class PanlesTest extends FunSuite{
 
-  var panel1: Panels = Panels(1,1)
-  var panel2: Panels = Panels(1,0)
-  var panel3: Panels = Panels(0,1)
-  var panel4: Panels = Panels(0,0)
+  var panel1: Panels = _
+  var panel2: Panels = _
+  var panel3: Panels = _
+  var panel4: Panels = _
 
-  var character1: Knight = new Knight("Rubiu", 100, 200, 300)
-  var enemie1: Enemies = new Enemies("Sponge Bob", 100, 200, 300, 400)
-  var wizard1: WhiteWizard = WhiteWizard("Gandalf", 100, 200, 300, 400)
+  var character1: Knight = new Knight("Rubius", 100, 200, 300, 1)
+  var enemie1: Enemies = new Enemies("Sponge Bob", 100, 200, 300, 400, 2)
+  var wizard1: WhiteWizard = WhiteWizard("Gandalf", 100, 200, 300, 400, 3)
 
+  override def beforeEach(context: BeforeEach): Unit =
+    panel1 = Panels(1,1,1)
+    panel2 = Panels(1,0,2)
+    panel3 = Panels(0,1,3)
+    panel4 = Panels(0,0,4)
+    
   test("A Panel must have a x-coordinate and a y-coordinate") {
-    assertEquals(panel1.x, 1)
-    assertEquals(panel1.y,1)
-    assertEquals(panel2.x, 1)
-    assertEquals(panel2.y,0)
-    assertEquals(panel3.x,0)
-    assertEquals(panel3.y,1)
-    assertEquals(panel4.x, 0)
-    assertEquals(panel4.y,0)
+    assertEquals(panel1.getX, 1)
+    assertEquals(panel1.getY,1)
+    assertEquals(panel2.getX, 1)
+    assertEquals(panel2.getY,0)
+    assertEquals(panel3.getX,0)
+    assertEquals(panel3.getY,1)
+    assertEquals(panel4.getX, 0)
+    assertEquals(panel4.getY,0)
   }
 
   test("A panel must have a list of units") {
     panel1.addUnit(character1)
     panel1.addUnit(enemie1)
     panel1.addUnit(wizard1)
-    assertEquals(panel1.units.size, 3)
+    assertEquals(panel1.getUnits.size, 3)
   }
 
   test("A panel must know who to identify the panels next to him") {
     assert(panel1.near(panel2))
     assert(!panel1.near(panel4))
     assert(panel1.near(panel3))
+  }
+
+  test("toJson") {
+    panel1.addUnit(character1)
+    panel1.addUnit(enemie1)
+    panel1.addUnit(wizard1)
+    assertEquals(panel1.toJson,
+      JsObj(
+        "id" -> panel1.id,
+        "x" -> panel1.getX,
+        "y" -> panel1.getY,
+        "storage" -> JsArr(panel1.getUnits.map(_.toJson))
+      )
+    )
   }
 }

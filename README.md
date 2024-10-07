@@ -1,79 +1,79 @@
-# Tarea 0 - Introducción a Scala y Git
+# Tarea 1 - Entrega Final 1 - Final Reality Tactics
 
-La idea de esta primera entrega es que se familiaricen con el lenguaje Scala, 
-así como el manejo de Git. La finalidad es que sean capaces de ejecutar tanto el
-_front-end_ (opcional) como el _back-end_ del proyecto.
+#### By Marcelo Zamorano
+
+This project aims to simulate the API of the video game Final Fantasy I.  
+At this part, the foundations for interactions between game characters will be established,  
+creating the base hierarchy of traits and classes for the correct functioning of the entire project.
 
 ## GameController
 
-Esta entrega consiste en crear de manera _hard-coded_ un estado de juego inicial
-para que después lo puedan visualizar con el _front-end_.
+This delivery consists of creating the necessary methods for the game controller to perform all class interactions, such as attacking, equipping a weapon, etc.
 
-Dentro del repositorio se encuentra un archivo llamado GameController y otro
-IGameController. El segundo corresponde a la **interface** o **trait** del
-primero y cumple con ser una pauta de lo que deben implementar para esta
-entrega.
+------------------------------
 
-GameController cuenta con una implementación muy básica de ejemplo, donde se
-incluye una unidad del juego y un panel o casilla. Ustedes deben recrear el
-siguiente escenario:
+## Overview
 
-![resultado.jpg](resultado.jpg)
+This project implements a basic framework for a turn-based RPG combat system, similar to those found in classic games like Final Fantasy. The system is built around a **Turn Scheduler** that dynamically assigns turns to units based on their weight and weapon attributes (action bar). While the current implementation doesn't simulate the full combat flow, it sets the foundation by providing all the necessary components and mechanics that can be easily connected later to create a complete game.
 
-Donde hay:
-- Tres personajes:
-   1. "Relm" cuyo id es "c1", tiene 100 puntos de "hp" y 50 de "atk".
-   2. "Setzer" cuyo id es "c2", tiene 150 puntos de "hp", 40 de "atk" y 10 de
-   "def".
-   3. "Terra" cuyo id es "c3", tiene 200 puntos de "hp", 30 de "atk", 20 de
-   "def", y 20 de "mp".
+The system is divided into several packages, each responsible for different aspects of the game:
 
-- Cuatro paneles:
-   1. Panel "p1" en (1, 1) donde está Relm
-   2. Panel "p2" en (2, 1) donde está Setzer
-   3. Panel "p3" en (2, 2) donde no hay nadie
-   4. Panel "p4" en (1, 2) donde está Terra
+- **Units** (`model.units`): Defines all game units or characters.
+- **Actions** (`model.actions`): Defines actions that units can perform.
+- **Usables** (`model.usables`): Contains items such as weapons and potions.
+- **Players** (`model.players`): Manages the players controlling the units.
+- **Panels** (`model.panels`): Represents the 2D game map.
+- **Turn Scheduler** (`model.TurnScheduler`): Manages the flow of turns during combat.
 
-## Git
-Para la correcta inicialización de su trabajo en este proyecto, debe realizar
-las siguientes instrucciones:
+## Traits as Generalized Types
 
-1. Seguir el enlace de *GitHub Classroom* que se les ha entregado para crear un
-repositorio privado con los archivos base del proyecto.
+The project extensively uses **traits** to define generalized types, allowing for flexible and modular development of concrete classes. This is particularly relevant in the implementation of **units** and **weapons**.
 
-2. Clonar el repositorio en su computador. Para esto, utilice el comando
-``git clone <url>``. Una vez situado en el directorio en el que trabajará
+### Units
 
-**IMPORTANTE**: Usted debe abrir IntelliJ desde la carpeta que clonó, es decir,
-la que tenga el nombre PENDIENTE. Hacerlo desde la carpeta que contiene a esta
-no permitirá el correcto funcionamiento de la aplicación.
+All units in the game are built upon traits that define a generalized structure for characters and enemies. For example, `ICharacter` is a trait that represents the most general form of a character, ensuring that every unit shares basic attributes like `name`, `hp`, `defense`, and `weight`. Specific types of units, such as `BlackMagician` or `WhiteWizard`, extend more specialized traits like `MagicCharacter` to add unique properties, such as `mana`.
 
-3. Crear una rama llamada ``entrega-final-0``.
+This hierarchy ensures that all units in the game adhere to a common interface while still allowing for customization through concrete classes.
 
-   - Para esto, utilice el comando ``git branch <branch_name>``. En este caso,
-   sería ``git branch entrega-final-0``.
-   
-   - Para que su progreso pueda ser almacenado en dicha rama (y no en la rama
-   main u otras), debe utilizar el comando ``git checkout <branch_name>``. En
-   este caso, sería ``git checkout entrega-final-0``. A esto se le conoce
-   comúnmente como "cambiarse de rama".
+### Weapons
 
-*Tenga en cuenta que el cuerpo docente tiene acceso total a su repositorio.*
+Weapons follow a similar pattern, with the `Usable` trait serving as the foundation for all usable items in the game, including weapons. The `Weapon` trait further refines this, specifying attributes like `attack` and `weight`, while more specific classes like `Sword` or `Staff` implement these attributes concretely. Additionally, magical weapons such as `Staff` or `Wand` extend from `MagicWeapon`, adding properties such as `magic_attack`.
 
-## Entrega
-Para subir su entrega, deberá crear un *pull request* desde la rama
-``entrega-final-0`` a la rama ``main`` llamado ``Tarea 0 - Entrega Final``.
+This trait-based system allows for consistent handling of different weapons while maintaining flexibility for adding new types of weapons in the future.
 
-Es importante que **no hagan merge** de la rama ``entrega-final-0`` a la rama
-``main`` para que el cuerpo docente pueda revisar su *pull request*.
+## Key Classes and Components
 
-Por *U-Cursos* debe entregar un único archivo llamado ``entrega-final-0.txt``
-con el siguiente contenido:
+### 1. **Units**
 
-```
-Nombre: <Nombre completo>
-Pull Request: <Link del pull request>
-```
+Each unit in the game inherits from a base trait and adds its own specific characteristics. For instance:
 
-La realización de esta entrega es **obligatoria** y corresponde al 10% de la 
-nota de Tareas.
+- `BlackMagician` and `WhiteWizard` are both specialized magical units that inherit common behavior from the `MagicCharacter` trait.
+- These units are controlled by the player and have attributes like health (`hp`), defense, and mana, which dictate their role in the game.
+
+### 2. **Usables**
+
+The `Usable` trait defines items that can be used in combat, which includes weapons and potions:
+
+- Weapons like `Sword`, `Dagger`, and `Bow` are concrete implementations of the `Weapon` trait. They have attributes such as attack power and weight.
+- Magical weapons such as `Staff` and `Wand` extend from the `MagicWeapon` class, adding properties like magic attack.
+
+### 3. **Actions**
+
+Actions in the game are modeled using traits and classes that represent both actions with usable items (such as `SetWeapon` or `ConsumePotion`) and actions without items (such as `Move` or `Attack`).
+
+### 4. **Players**
+
+Players are responsible for managing their units. The `Players` class allows for handling multiple characters, converting their attributes into JSON for serialization.
+
+### 5. **Panels**
+
+Panels represent a 2D map of the game world. Each panel holds a list of units that currently occupy that space, allowing for interaction between the units on the map.
+
+### 6. **Turn Scheduler**
+
+The `TurnScheduler` class is responsible for managing the action bars of units and determining turn order. It can:
+
+- Add and remove units from the scheduler.
+- Calculate the maximum action bar for each unit.
+- Increase the action bars of all units simultaneously.
+- Track which units have completed their action bars and are ready to take their turn.

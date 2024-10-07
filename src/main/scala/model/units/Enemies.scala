@@ -2,12 +2,37 @@ package model.units
 
 import util.Json.{*, given}
 
+/**
+ * Class Enemies. Represents the Enemies of the game.
+ * @param name The name of the Unit.
+ * @param hp The health points of the Unit.
+ * @param defense The defense points of the Unit.
+ * @param attack The attack points of the Unit.
+ * @param weight The weight of the Unit.
+ * @param unit_id The id of the Unit.
+ */
+class Enemies(name: String, hp: Int, defense: Int, private val attack: Int, weight: Int, unit_id: Int)
+  extends AbstractUnit(name, hp, defense, weight, unit_id) {
 
-class Enemies(name: String, hp: Int, defense: Int, var attack: Int, weight: Int)
-  extends Units(name, hp, defense, weight) {
+  /**
+   * Getter of the max value that the Enemies action bar can reach.
+   * @return The max value that the action bar can reach
+   */
+  override def getMaxActionBar: Double = weight
 
-  override def id: String = "Enemie"
+  /**
+   * Getter of the attack points of the Enemies.
+   * @return The attack points of the Enemies
+   */
+  def getAttack: Int = attack
 
+  /**
+   * Provides the Json representation of the Enemies based on his id,
+   * name, health points, defense points, attack points
+   * and weight.
+   *  @return
+   *   a JSON representing the object
+   */
   override def toJson: JsObj = JsObj(
     "id" -> id,
     "attributes" -> JsArr(
@@ -15,7 +40,6 @@ class Enemies(name: String, hp: Int, defense: Int, var attack: Int, weight: Int)
       JsObj("hp" -> "hp", "value" -> hp),
       JsObj("defense" -> "defense", "value" -> defense),
       JsObj("attack" -> "attack", "value" -> attack),
-      JsObj("weight" -> "weight", "value" -> weight)
-    )
+      JsObj("weight" -> "weight", "value" -> weight))
   )
 }

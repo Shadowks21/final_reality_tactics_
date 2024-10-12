@@ -1,5 +1,8 @@
 package model.units
 
+import api.{Source, Target}
+import model.actions.IAction
+import model.units.characters.ICharacter
 import util.Json.{*, given}
 
 /**
@@ -42,4 +45,6 @@ class Enemies(name: String, hp: Int, defense: Int, private val attack: Int, weig
       JsObj("attack" -> "attack", "value" -> attack),
       JsObj("weight" -> "weight", "value" -> weight))
   )
+
+  override def receiveAction(action: IAction, source: Source): Unit = action.doAction(action, this)
 }

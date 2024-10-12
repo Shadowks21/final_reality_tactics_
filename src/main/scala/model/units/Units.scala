@@ -1,8 +1,9 @@
 package model.units
 
-import api.GameObject
+import api.{GameObject, IGameController, Source, Target}
+import model.actions.IAction
 
-trait Units extends GameObject{
+trait Units extends GameObject with Source with Target{
   protected val name: String
   protected var hp: Int
   protected val defense: Int

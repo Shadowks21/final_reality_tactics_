@@ -1,13 +1,16 @@
 package model.scheduler
 
+import api.IGameController
 import model.units.Units
+import spray.json.JsValue
+import util.Json.{*,given}
 
 /**
  * Class responsible for managing the turn order of units in the game.
  * The Turn Scheduler allows adding and removing units, calculating
  * action bars, and determining which unit should take its turn.
  */
-class TurnScheduler {
+class TurnScheduler extends IGameController{
   private var unitsInGame: Vector[Units] = Vector.empty // List of units currently in the turn scheduler
 
   /** Gets the list of units in the scheduler. */
@@ -48,13 +51,19 @@ class TurnScheduler {
   /** Delivers a sorted list of units that have completed their action bar. */
   def deliverCompleteAB: Vector[Units] = {
     val finalList = unitsInGame.filter(u => u.getActionBar - u.getMaxActionBar > 0)
-    finalList.sortBy(u => -(u.getActionBar - u.getMaxActionBar)) // Ordenar de mayor a menor
+    finalList.sortBy(u => u.getActionBar - u.getMaxActionBar) // Ordenar de mayor a menor
   }
 
   /** Gets the unit whose turn it is to act, if available. */
-  def unitInTurn: Option[Units] = {
+  def unitInTurn: Units = {
     val completedUnits = deliverCompleteAB
-    completedUnits.headOption
+    completedUnits.head
   }
+
+  override def getCurrentGameUnitId: String = unitInTurn.id
+
+  override def findActionsByGameUnitId(id: String): Option[JsValue] = Some(JsObj("actions" -> JsArr(unitInTurn.actions.map(_.toJson))))
+
+  override def decideNextGameUnitId: String = deliverCompleteAB.tail.head.id
 }
 

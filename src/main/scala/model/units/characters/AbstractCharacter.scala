@@ -1,9 +1,11 @@
 package model.units.characters
 
+import api.Source
+import model.actions.IAction
 import model.units.AbstractUnit
 import model.usable.Usable
 import model.usable.weapons.Weapon
-import util.Json.{*,given}
+import util.Json.{*, given}
 
 /**
  * Abstract class representing characters in the game. Inherits from AbstractUnit and implements the ICharacter trait.
@@ -76,4 +78,6 @@ abstract class AbstractCharacter(name: String, hp: Int, defense: Int,
       "img" -> s"${name}.gif"
     )
   }
+
+  override def receiveAction(a: IAction, source: Source): Unit = a.doAction(a, this)
 }

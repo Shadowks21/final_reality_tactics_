@@ -46,7 +46,7 @@ object GameController extends IGameController {
   val player2: JsObj = JsObj(
     "characters" -> JsArr()
   )
-  val Jugadores: JsVal = JsArr(player1, player2)
+  private val Jugadores: JsVal = JsArr(player1, player2)
 
   // Ahora definimos los paneles
   val panel1: JsObj = JsObj(
@@ -79,13 +79,13 @@ object GameController extends IGameController {
       "c3"
     )
   )
-  val paneles: JsVal = JsArr(panel1, panel2, panel3, panel4)
+  private val paneles: JsVal = JsArr(panel1, panel2, panel3, panel4)
 
   def getPlayers: JsVal = Jugadores
 
   def getGamePanels: JsVal = paneles
 
-  def getCurrentGameUnitId: String = "c1"
+  def getCurrentGameUnitId: String = 
 
   def main(args: Array[String]): Unit = {
 

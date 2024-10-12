@@ -1,6 +1,7 @@
 package model.actions
 
 import api.GameObject
+import util.SprayJson.JsObj
 
 
 /**
@@ -28,5 +29,9 @@ trait IAction extends GameObject {
    * @return The name of the action.
    */
   def getActionName: String
+  
+  def id: String
+  
+  def toJson: JsObj
 }
 

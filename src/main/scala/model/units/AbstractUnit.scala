@@ -1,5 +1,9 @@
 package model.units
 
+import api.{Source, Target}
+import model.actions.IAction
+import model.units.characters.ICharacter
+
 import java.util.Objects
 
 /**
@@ -17,6 +21,15 @@ abstract class AbstractUnit(protected val name: String, protected var hp: Int, p
    * This variable represents the action bar of the Unit. Starts from zero for any unit.
    */
   var actionBar: Double = 0
+
+  val actions: List[IAction] = List.empty
+
+  val source_name: String = name
+
+  override def findActionById(id: String): Option[IAction] = {
+    val action: Option[IAction] = actions.find(_.id == id)
+    action
+  }
 
   /**
    * Getter of the name. Obtains the name of the unit.
@@ -72,6 +85,7 @@ abstract class AbstractUnit(protected val name: String, protected var hp: Int, p
    * @return The generated hash code of the unit.
    */
   override def hashCode: Int = Objects.hash(name, hp, defense, weight, unit_id)
+  
 
   /**
    * Equality checker. Compares the current unit with another object to determine equality 
@@ -93,4 +107,10 @@ abstract class AbstractUnit(protected val name: String, protected var hp: Int, p
    * @return A formatted string representation of the unit.
    */
   override def toString: String = s"Name: ${name}, Hp: ${hp}, Defense: ${defense}, Weight: ${weight}"
+
+  override def doAction(action: IAction, target: Target): Unit = target.receiveAction(action, this)
+
+  override def doActionToEnemies(action: IAction, target: Enemies): Unit = target.receiveAction(action, this)
+
+  override def doActionToCharacter(action: IAction, target: ICharacter): Unit = target.receiveAction(action, this)
 }

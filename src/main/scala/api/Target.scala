@@ -1,7 +1,7 @@
 package api
 
-import model.actions.IAction
+import model.actions.withusable.IActionWU
 
 trait Target extends GameObject {
-  def receiveAction(a: IAction, source: Source): Unit
+  def receiveAction(a: IActionWU): Unit
 }

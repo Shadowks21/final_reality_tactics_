@@ -46,5 +46,7 @@ class Enemies(name: String, hp: Int, defense: Int, private val attack: Int, weig
       JsObj("weight" -> "weight", "value" -> weight))
   )
 
-  override def receiveAction(action: IAction, source: Source): Unit = action.doAction(action, this)
+  override def doActionToEnemies(action: IAction, target: Enemies): Unit = target.receiveAction(action)
+  
+  override def receiveAction(action: IAction): Unit = action.doActionToEnemies(action, this)
 }

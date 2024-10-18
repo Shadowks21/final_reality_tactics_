@@ -9,6 +9,7 @@ package model.actions.withusable
  */
 class SetWeapon(name: String, action_id: Int) extends ActionWithUsable(name, action_id) {
 
+  override def receiveAction(a: IActionWU): Unit = ???
 }
 
 

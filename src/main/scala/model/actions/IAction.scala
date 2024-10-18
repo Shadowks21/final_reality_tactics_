@@ -1,6 +1,6 @@
 package model.actions
 
-import api.GameObject
+import api.{GameObject, Source, Target}
 import util.SprayJson.JsObj
 
 
@@ -9,7 +9,7 @@ import util.SprayJson.JsObj
  * Actions are activities that characters can perform during gameplay, such as attacks, spells, or other abilities.
  * Each action has a unique name and identifier.
  */
-trait IAction extends GameObject {
+trait IAction extends GameObject{
 
   /**
    * The name of the action. 
@@ -33,5 +33,6 @@ trait IAction extends GameObject {
   def id: String
   
   def toJson: JsObj
+  
 }
 

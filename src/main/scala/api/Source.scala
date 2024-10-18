@@ -1,6 +1,7 @@
 package api
 
 import model.actions.IAction
+import model.actions.withoutusable.IActionWOU
 import model.units.Enemies
 import model.units.characters.ICharacter
 
@@ -16,9 +17,9 @@ trait Source extends GameObject {
   def findActionById(id: String): Option[IAction]
 
   /** Performs an action on a target. */
-  def doAction(action: IAction, target: Target): Unit
+  def doAction(action: IActionWOU, target: Target): Unit
   
-  def doActionToEnemies(action: IAction, target: Enemies): Unit
+  def doActionToEnemies(action: IActionWOU, target: Enemies): Unit
   
-  def doActionToCharacter(action: IAction, target: ICharacter): Unit
+  def doActionToCharacter(action: IActionWOU, target: ICharacter): Unit
 }

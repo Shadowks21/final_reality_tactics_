@@ -49,10 +49,10 @@ class Enemies(name: String, hp: Int, defense: Int, private val attack: Int, weig
     "id" -> id,
     "attributes" -> JsArr(
       JsObj("name" -> "name", "value" -> name),
-      JsObj("name" -> "hp", "value" -> hp),
-      JsObj("name" -> "defense", "value" -> defense),
-      JsObj("name" -> "attack", "value" -> attack),
-      JsObj("name" -> "weight", "value" -> weight))
+      JsObj("hp" -> "hp", "value" -> hp),
+      JsObj("defense" -> "defense", "value" -> defense),
+      JsObj("attack" -> "attack", "value" -> attack),
+      JsObj("weight" -> "weight", "value" -> weight))
   )
 
   override def doAction(action: IAction, target: Target): Unit = {

@@ -1,25 +1,24 @@
 package api
 
 import model.actions.IAction
-import model.actions.withoutusable.IActionWOU
-import model.units.Enemies
-import model.units.characters.ICharacter
 
 trait Source extends GameObject {
 
   /** The name of the source. */
-  val source_name: String
+  protected val name: String
 
   /** The actions that the source can perform. */
-  val actions: List[IAction]
+  var actions: Vector[IAction]
 
   /** Finds an action by its id. */
   def findActionById(id: String): Option[IAction]
 
   /** Performs an action on a target. */
-  def doAction(action: IActionWOU, target: Target): Unit
+  def doAction(action: IAction, target: Target): Unit
   
-  def doActionToEnemies(action: IActionWOU, target: Enemies): Unit
-  
-  def doActionToCharacter(action: IActionWOU, target: ICharacter): Unit
+  /**
+   * Handles exceptions specific to the Source.
+   */
+  def DD_exceptionsSource(): Unit
+
 }

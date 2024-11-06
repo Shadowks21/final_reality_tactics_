@@ -10,7 +10,7 @@ import util.Json.{*,given}
  * The Turn Scheduler allows adding and removing units, calculating
  * action bars, and determining which unit should take its turn.
  */
-class TurnScheduler extends IGameController{
+class TurnScheduler {
   private var unitsInGame: Vector[Units] = Vector.empty // List of units currently in the turn scheduler
 
   /** Gets the list of units in the scheduler. */
@@ -51,7 +51,7 @@ class TurnScheduler extends IGameController{
   /** Delivers a sorted list of units that have completed their action bar. */
   def deliverCompleteAB: Vector[Units] = {
     val finalList = unitsInGame.filter(u => u.getActionBar - u.getMaxActionBar > 0)
-    finalList.sortBy(u => u.getActionBar - u.getMaxActionBar) // Ordenar de mayor a menor
+    finalList.sortWith((c1, c2) => (c1.getActionBar - c1.getMaxActionBar) > (c2.getActionBar - c2.getMaxActionBar)) // Ordenar de mayor a menor
   }
 
   /** Gets the unit whose turn it is to act, if available. */
@@ -59,11 +59,6 @@ class TurnScheduler extends IGameController{
     val completedUnits = deliverCompleteAB
     completedUnits.head
   }
-
-  override def getCurrentGameUnitId: String = unitInTurn.id
-
-  override def findActionsByGameUnitId(id: String): Option[JsValue] = Some(JsObj("actions" -> JsArr(unitInTurn.actions.map(_.toJson))))
-
-  override def decideNextGameUnitId: String = deliverCompleteAB.tail.head.id
+  
 }
 

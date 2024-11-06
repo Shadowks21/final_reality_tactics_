@@ -5,13 +5,13 @@ import model.units.characters.magic.BlackMagician
 import model.units.characters.normal.Knight
 import model.units.{Enemies, Units}
 import model.usable.weapons.Weapon
-import model.usable.weapons.normal.Sword
+import model.usable.weapons.common.Sword
 import munit.FunSuite
 
 class TurnSchedulerTest extends FunSuite {
 
   var P1: TurnScheduler = _
-  var unit1: Units = _
+  var unit1: Enemies = _
   var unit2: ICharacter = _
   var unit3: ICharacter = _
   var number: Int = 1
@@ -31,7 +31,7 @@ class TurnSchedulerTest extends FunSuite {
     P1.removeUnitFromScheduler(unit2)
     assertEquals(P1.getSchedulerUnits.size, 1)
     P1.removeUnitFromScheduler(unit1)
-    val Compare: Vector[Units] = Vector.empty
+    val Compare: Vector[ICharacter] = Vector.empty
     assertEquals(P1.getSchedulerUnits, Compare)
   }
   
@@ -39,7 +39,7 @@ class TurnSchedulerTest extends FunSuite {
     P1.addUnitToScheduler(unit1)
     P1.addUnitToScheduler(unit2)
     P1.addUnitToScheduler(unit3)
-    unit2.setWeapon(new Sword("Espada Z", 100, 200, unit2, 5))
+    unit2.setWeapon(new Sword("Espada Z", 100, 200, None, 5))
     val Compare1: Vector[Double] = P1.getMaxActionBarUnits
     val Compare2: Vector[Double] = P1.getSchedulerUnits.map(_.getMaxActionBar)
     assertEquals(Compare1, Compare2)
@@ -100,6 +100,6 @@ class TurnSchedulerTest extends FunSuite {
     P1.addUnitToScheduler(unit1)
     P1.addUnitToScheduler(unit2)
     P1.increaseActionBarForAll(1000)
-    assertEquals(P1.unitInTurn, Some(unit2))
+    assertEquals(P1.unitInTurn, unit2)
   }
 }

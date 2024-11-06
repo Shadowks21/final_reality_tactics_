@@ -1,5 +1,8 @@
 package model.usable.potions
 
+import model.exceptions.NotSourceForThisAction
+import model.units.characters.magic.{BlackMagician, WhiteWizard}
+import model.units.characters.normal.{Archer, Knight, Thief}
 import model.usable.AbstractUsable
 import util.Json.{*, given}
 
@@ -37,4 +40,41 @@ abstract class AbstractPotion(name: String, usable_id: Int) extends AbstractUsab
       case _ => false
     }
   }
+
+  /**
+   * Throws an exception indicating that non-magic units cannot use a particular potion.
+   */
+  protected def cantUseThisPotion(): Unit = {
+    throw new NotSourceForThisAction("Units who are not magic can't use this potion")
+  }
+  
+  /**
+   * Throws an exception indicating that a potion is not a weapon that a White Wizard can set.
+   * @param source The White Wizard attempting to set the weapon.
+   */
+  override def SetWeaponByWhiteWizard(source: WhiteWizard): Unit = DD_exceptionsTarget()
+  
+  /**
+   * Throws an exception indicating that a potion is not a weapon that a Archer can set.
+   * @param source The Archer attempting to set the weapon.
+   */
+  override def SetWeaponByArcher(source: Archer): Unit = DD_exceptionsTarget()
+  
+  /**
+   * Throws an exception indicating that a potion is not a weapon that a Thief can set.
+   * @param source The Thief attempting to set the weapon.
+   */
+  override def SetWeaponByThief(source: Thief): Unit = DD_exceptionsTarget()
+  
+  /**
+   * Throws an exception indicating that a potion is not a weapon that a Knight can set.
+   * @param source The Knight attempting to set the weapon.
+   */
+  override def SetWeaponByKnight(source: Knight): Unit = DD_exceptionsTarget()
+  
+  /**
+   * Throws an exception indicating that a potion is not a weapon that a Black Magician can set.
+   * @param source The Black Magician attempting to set the weapon.
+   */
+  override def SetWeaponByBlackMagician(source: BlackMagician): Unit = DD_exceptionsTarget()
 }

@@ -20,9 +20,9 @@ class PlayersTest extends FunSuite {
   override def beforeEach(context: BeforeEach): Unit = player1 = new Players(4)
 
   test("A player must have a list of units") {
-    player1.addCharacter(character1)
-    player1.addCharacter(character2)
-    player1.addCharacter(character3)
+    player1.addUnitToPlayer(character1)
+    player1.addUnitToPlayer(character2)
+    player1.addUnitToPlayer(character3)
     player1.showCharacters()
   }
   
@@ -39,9 +39,9 @@ class PlayersTest extends FunSuite {
   }
 
   test("toJson") {
-    val listJson = player1.getCharacters.map(character => character.toJson)
+    val listJson = player1.getUnits.map(character => character.toJson)
     assertEquals(player1.toJson,
-      JsObj("characters" -> JsArr(listJson))
+      JsObj("units" -> JsArr(listJson))
     )
   }
 }

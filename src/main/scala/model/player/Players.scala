@@ -1,20 +1,18 @@
 package model.player
 
 import api.GameObject
-import model.units.characters.{AbstractCharacter, ICharacter}
+import model.units.Units
 import util.SprayJson.{JsArr, JsObj}
 
-import scala.collection.mutable.ArrayBuffer
-
 /**
- * Class representing a player in the game who manages a list of characters (units).
+ * Class representing a player in the game who manages a list of units (units).
  * Each player is identified by a unique player ID and has a status indicating 
  * whether they are active in the game.
  *
  * @param player_id The unique identifier for the player.
  */
 class Players(private val player_id: Int) extends GameObject {
-  private var characters: List[ICharacter] = List.empty // List of characters managed by the player
+  private var units: List[Units] = List.empty // List of units managed by the player
   private var status: Boolean = true // Status indicating if the player is active
 
   /**
@@ -27,10 +25,10 @@ class Players(private val player_id: Int) extends GameObject {
   /**
    * Converts the player's character list into a JSON object representation.
    *
-   * @return A JSON object containing the list of characters.
+   * @return A JSON object containing the list of units.
    */
   override def toJson: JsObj = {
-    JsObj("characters" -> JsArr(characters.map(character => character.toJson)))
+    JsObj("units" -> JsArr(units.map(unit => unit.toJson)))
   }
 
   /** Get the status of de player
@@ -50,23 +48,22 @@ class Players(private val player_id: Int) extends GameObject {
     else status = true
   }
   
-  def getCharacters: List[ICharacter] = characters
+  def getUnits: List[Units] = units
 
   /** Adds a unit at the end of the list of units.
    *
-   * @param character
-   *  the character that has to be added
+   * @param unit the unit that has to be added
    */
-  def addCharacter(character: ICharacter): Unit = {
-    characters = characters.appended(character)
+  def addUnitToPlayer(unit: Units): Unit = {
+    units = units :+ unit
   }
 
   /**
-   * Shows the characters in the list.
+   * Shows the units in the list.
    */
   def showCharacters(): Unit = {
     var i: Int = 1
-    for(a <- characters) {
+    for(a <- units) {
       println(s"Character $i: ${a.toString}")
       i+=1
     }

@@ -7,23 +7,34 @@ import munit.FunSuite
 import util.Json.{*,given}
 
 
-class PanlesTest extends FunSuite{
+class PanelsTest extends FunSuite{
 
   var panel1: Panels = _
   var panel2: Panels = _
   var panel3: Panels = _
   var panel4: Panels = _
 
-  var character1: Knight = new Knight("Rubius", 100, 200, 300, 1)
-  var enemie1: Enemies = new Enemies("Sponge Bob", 100, 200, 300, 400, 2)
-  var wizard1: WhiteWizard = WhiteWizard("Gandalf", 100, 200, 300, 400, 3)
+  var character1: Knight = _
+  var enemies: Enemies = _
+  var wizard1: WhiteWizard = _
 
   override def beforeEach(context: BeforeEach): Unit =
     panel1 = Panels(1,1,1)
     panel2 = Panels(1,0,2)
     panel3 = Panels(0,1,3)
     panel4 = Panels(0,0,4)
-    
+    character1 = new Knight("Rubius", 100, 200, 300, 1)
+    enemies = new Enemies("Sponge Bob", 100, 200, 300, 400, 2)
+    wizard1 = new WhiteWizard("Gandalf", 100, 200, 300, 400, 3)
+
+  test("addUnit") {
+    panel1.addUnitToPanel(character1)
+    assertEquals(panel1.getUnits.size, 1)
+    assertEquals(character1.getPanel, Some(panel1))
+    intercept[Exception] {
+      panel2.addUnitToPanel(character1)
+    }
+  }
   test("A Panel must have a x-coordinate and a y-coordinate") {
     assertEquals(panel1.getX, 1)
     assertEquals(panel1.getY,1)
@@ -36,9 +47,9 @@ class PanlesTest extends FunSuite{
   }
 
   test("A panel must have a list of units") {
-    panel1.addUnit(character1)
-    panel1.addUnit(enemie1)
-    panel1.addUnit(wizard1)
+    panel1.addUnitToPanel(character1)
+    panel1.addUnitToPanel(enemies)
+    panel1.addUnitToPanel(wizard1)
     assertEquals(panel1.getUnits.size, 3)
   }
 
@@ -49,9 +60,9 @@ class PanlesTest extends FunSuite{
   }
 
   test("toJson") {
-    panel1.addUnit(character1)
-    panel1.addUnit(enemie1)
-    panel1.addUnit(wizard1)
+    panel1.addUnitToPanel(character1)
+    panel1.addUnitToPanel(enemies)
+    panel1.addUnitToPanel(wizard1)
     assertEquals(panel1.toJson,
       JsObj(
         "id" -> panel1.id,

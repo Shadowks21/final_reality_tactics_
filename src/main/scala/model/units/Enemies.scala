@@ -1,8 +1,8 @@
 package model.units
 
-import api.{Source, Target}
+import api.Target
 import model.actions.IAction
-import model.units.characters.ICharacter
+import model.units.characters.magic.IMagicCharacter
 import util.Json.{*, given}
 
 /**
@@ -16,7 +16,7 @@ import util.Json.{*, given}
  */
 class Enemies(name: String, hp: Int, defense: Int, private val attack: Int, weight: Int, unit_id: Int)
   extends AbstractUnit(name, hp, defense, weight, unit_id) {
-
+  
   /**
    * Getter of the max value that the Enemies action bar can reach.
    * @return The max value that the action bar can reach
@@ -27,7 +27,16 @@ class Enemies(name: String, hp: Int, defense: Int, private val attack: Int, weig
    * Getter of the attack points of the Enemies.
    * @return The attack points of the Enemies
    */
-  def getAttack: Int = attack
+  override def getAttack: Int = attack
+
+  override def receivePurification(source: IMagicCharacter): Unit = {
+    positiveHP()
+    setHp(this.getUnitHp - (this.getUnitHp * 0.15).toInt - (source.getCurrentMD >> 1))
+    source.setMana(source.getCharacterMana - 25)
+    if (source.getUsedPowerUp) source.resetMD()
+  }
+
+  override def receiveRecovery(source: IMagicCharacter): Unit = DD_exceptionsTarget()
 
   /**
    * Provides the Json representation of the Enemies based on his id,
@@ -40,13 +49,15 @@ class Enemies(name: String, hp: Int, defense: Int, private val attack: Int, weig
     "id" -> id,
     "attributes" -> JsArr(
       JsObj("name" -> "name", "value" -> name),
-      JsObj("hp" -> "hp", "value" -> hp),
-      JsObj("defense" -> "defense", "value" -> defense),
-      JsObj("attack" -> "attack", "value" -> attack),
-      JsObj("weight" -> "weight", "value" -> weight))
+      JsObj("name" -> "hp", "value" -> hp),
+      JsObj("name" -> "defense", "value" -> defense),
+      JsObj("name" -> "attack", "value" -> attack),
+      JsObj("name" -> "weight", "value" -> weight))
   )
 
-  override def doActionToEnemies(action: IAction, target: Enemies): Unit = target.receiveAction(action)
+  override def doAction(action: IAction, target: Target): Unit = {
+    positiveHP()
+    action.doActionByEnemies(target, this)
+  }
   
-  override def receiveAction(action: IAction): Unit = action.doActionToEnemies(action, this)
 }

@@ -1,5 +1,6 @@
 package model.actions.withoutusable
 
+import model.actions.AbstractIAction
 import util.Json.{*, given}
 
 /**
@@ -9,19 +10,8 @@ import util.Json.{*, given}
  * @param name The name of the action.
  * @param action_id The unique identifier for the action.
  */
-abstract class ActionWithOutUsable(protected val name: String, protected val action_id: Int) extends IActionWOU {
-
-  /**
-   * Getter for the name of the action.
-   * @return The name of the action.
-   */
-  override def getActionName: String = name
-
-  /**
-   * Getter for the action's unique identifier.
-   * @return The unique identifier of the action as a string.
-   */
-  override def id: String = action_id.toString
+abstract class ActionWithOutUsable(name: String, action_id: Int) extends AbstractIAction(name, action_id) with IActionWOU {
+  
 
   /**
    * Converts the action to a JSON object representation.
@@ -31,5 +21,6 @@ abstract class ActionWithOutUsable(protected val name: String, protected val act
     "id" -> id,
     "action" -> s"Attack→${name}"
   )
+  
 }
 

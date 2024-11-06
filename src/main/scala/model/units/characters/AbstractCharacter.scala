@@ -1,8 +1,9 @@
 package model.units.characters
 
-import api.Source
+import api.{Source, Target}
 import model.actions.IAction
-import model.units.AbstractUnit
+import model.units.characters.magic.IMagicCharacter
+import model.units.{AbstractUnit, Units}
 import model.usable.Usable
 import model.usable.weapons.Weapon
 import util.Json.{*, given}
@@ -33,6 +34,12 @@ abstract class AbstractCharacter(name: String, hp: Int, defense: Int,
   protected var inventory: List[Usable] = List.empty
 
   /**
+   * The current magic damage value of the character.
+   * This value is initially set to 0 and can be modified when a weapon is equipped.
+   */
+  protected var current_magicDamage: Int = 0
+
+  /**
    * Getter for the character's weapon.
    * @return An Option containing the weapon if equipped, or None if no weapon is equipped.
    */
@@ -43,6 +50,18 @@ abstract class AbstractCharacter(name: String, hp: Int, defense: Int,
    * @return A list of usable items in the character's inventory.
    */
   override def getInventory: List[Usable] = inventory
+  
+  /**
+   * Getter for the character's attack value.
+   * If a weapon is equipped, returns the weapon's attack value.
+   * Otherwise, returns 0.
+   * @return The attack value of the character.
+   */
+  override def getAttack: Int = {
+    if (weapon.isDefined) {
+      weapon.get.getWeaponAttack
+    } else 0
+  }
 
   /**
    * Getter for the character's maximum action bar value. This value is calculated based on the character's weight,
@@ -59,7 +78,34 @@ abstract class AbstractCharacter(name: String, hp: Int, defense: Int,
    * Temporary setter of the weapon that the Character can use. This function is made it for the test
    * @param w The weapon to be equipped by the character.
    */
-  override def setWeapon(w: Weapon): Unit = weapon = Some(w)
+  override def setWeapon(w: Weapon): Unit = {
+    weapon = Some(w)
+    inventory = inventory :+ w
+    if (weapon.get.isMagic) {
+      current_magicDamage = weapon.get.getWeaponMana
+    }
+  }
+
+  /**
+   * Throws an exception indicating that the unit is not a target for purification.
+   *
+   * @param source The magic character attempting to purify the unit.
+   */
+  override def receivePurification(source: IMagicCharacter): Unit = DD_exceptionsTarget()
+
+  /**
+   * Handles the reception of a recovery action from a magic character.
+   * Increases the unit's health points by 20% of its maximum health points plus a quarter of the source's current magic damage.
+   * Reduces the source's mana by 15 points. If the source has used a power-up, it resets the source's magic damage.
+   *
+   * @param source The magic character performing the recovery action.
+   */
+  override def receiveRecovery(source: IMagicCharacter): Unit = {
+    positiveHP()
+    setHp(this.getUnitHp + (this.getMaxHp * 0.20).toInt + (source.getCurrentMD >> 2))
+    source.setMana(source.getCharacterMana - 15)
+    if (source.getUsedPowerUp) source.resetMD()
+  }
 
   /**
    * Converts the character's data into a JSON object, including ID, name, health points, defense, and weight.
@@ -75,9 +121,7 @@ abstract class AbstractCharacter(name: String, hp: Int, defense: Int,
         JsObj("defense" -> "defense", "value" -> defense),
         JsObj("weight" -> "weight", "value" -> weight)
       ),
-      "img" -> s"${name}.gif"
+      "img" -> s"$name.gif"
     )
   }
-
-  override def receiveAction(a: IAction, source: Source): Unit = a.doAction(a, this)
 }

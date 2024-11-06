@@ -5,7 +5,7 @@ import model.units.characters.magic.{BlackMagician, IMagicCharacter}
 import model.units.characters.normal.{Archer, Knight, Thief}
 import model.usable.potions.{Healing, MagicForce, Strength}
 import model.usable.weapons.magic.{Staff, Wand}
-import model.usable.weapons.normal.{Dagger, Sword}
+import model.usable.weapons.common.{Dagger, Sword}
 import munit.FunSuite
 import util.Json.{*, given}
 
@@ -21,10 +21,10 @@ class UsableTest extends FunSuite {
   var potion: Healing = new Healing("SuperPollo", 7)
   var potion2: Strength = new Strength("I'm steve", 12)
   var potion3: MagicForce = new MagicForce("I'm magical steve", 13)
-  var weapon1: Sword = new Sword("Espada Z", 100, 100, character, 8)
-  var weapon2: Wand = new Wand("Barita", 1, 2, character1, 9, 3)
-  var weapon3: Dagger = new Dagger("daga", 1, 2, character2, 12)
-  var weapon4: Staff = new Staff("staff", 100, 200, character3, 14, 100)
+  var weapon1: Sword = new Sword("Espada Z", 100, 100, Some(character), 8)
+  var weapon2: Wand = new Wand("Barita", 1, 2, Some(character1), 9, 3)
+  var weapon3: Dagger = new Dagger("daga", 1, 2, Some(character2), 12)
+  var weapon4: Staff = new Staff("staff", 100, 200, Some(character3), 14, 100)
   
   test("equals") {
     assert(!weapon1.equals(character))
@@ -45,16 +45,19 @@ class UsableTest extends FunSuite {
     assertEquals(100, weapon1.getWeaponAttack)
     assertEquals(100, weapon1.getWeaponWeight)
     val characterExpected: Knight = new Knight("Gohan", 100, 200, 400, 6)
-    assertEquals(weapon1.getOwner, characterExpected)
+    assertEquals(weapon1.getOwner.get, characterExpected)
     assertEquals("daga", weapon3.getUsableName)
     assertEquals(1, weapon3.getWeaponAttack)
     assertEquals(2, weapon2.getWeaponWeight)
     val Expected: ICharacter = new Thief("ladrón", 100, 200, 300, 11)
-    assertEquals(weapon3.getOwner, Expected)
+    assertEquals(weapon3.getOwner.get, Expected)
   }
 
   test("In addition, a magic weapon must have mana points") {
     assertEquals(3, weapon2.getWeaponMana)
+    intercept[Exception] {
+      weapon1.getWeaponMana
+    }
   }
 
   test("toJson") {

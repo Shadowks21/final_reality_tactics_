@@ -10,8 +10,20 @@ import model.usable.weapons.Weapon
  */
 trait ICharacter extends Units {
   
+  /**
+   * The weapon currently equipped by the character, if any.
+   */
   protected var weapon: Option[Weapon]
+  
+  /**
+   * The list of usable items in the character's inventory.
+   */
   protected var inventory: List[Usable]
+  
+  /**
+   * The current magic damage value of the character.
+   */
+  protected var current_magicDamage: Int
   /**
    * Getter for the weapon. Obtains the current weapon of the character, if any.
    * @return An Option containing the weapon, or None if no weapon is equipped.

@@ -1,6 +1,9 @@
 package model.units
 
 
+import model.actions.IAction
+import model.actions.withoutusable.Move
+import model.actions.withusable.Attack
 import model.units.characters.magic.{BlackMagician, IMagicCharacter, WhiteWizard}
 import model.units.characters.normal.{Archer, Knight, Thief}
 import model.usable.potions.{Healing, Potion}
@@ -21,7 +24,11 @@ class CharacterTest extends FunSuite {
   var character7: Knight = new Knight("Gentelmen", 100, 200, 300, 7)
   var potion1: Potion = new Healing("quesiqueya", 8)
 
-  
+
+  test("getAttack test") {
+    assertEquals(0, character1.getAttack)
+  }
+
   test("HashCode for normal characters") {
     assert(character1.## != character2.##)
     assert(character1.## != character7.##)
@@ -56,6 +63,34 @@ class CharacterTest extends FunSuite {
     assertEquals(400, character2.getCharacterMana)
   }
 
+  test("setAction test") {
+    character1.setActions(Vector(new Attack("Attack", 1)))
+    assertEquals(character1.getActions.size, 1)
+  }
+
+  test("findActionById test") {
+    assertEquals(character1.findActionById(2.toString), None)
+    val actions: Vector[IAction] = Vector(new Move("Move", 2))
+    character1.setActions(actions)
+    assertEquals(character1.findActionById(2.toString), Some(actions(0)))
+  }
+
+  test("A unit must have positive hp") {
+    var Unidad: Units = new Knight("Gentelmen", 100, 200, 300, 1)
+    assert(Unidad.getAlive)
+    Unidad = new Enemies("Nala", 0, 200, 300, 400, 1)
+    assert(!Unidad.getAlive)
+  }
+
+  test("setMana test") {
+    character5.setMana(100)
+    assertEquals(character5.getCharacterMana, 100)
+    character5.setMana(-100)
+    assertEquals(character5.getCharacterMana, 0)
+    character5.setMana(1000)
+    assertEquals(character5.getCharacterMana, 400)
+  }
+
   test("toJason test") {
     assertEquals(character5.toJson,
       JsObj(
@@ -69,5 +104,11 @@ class CharacterTest extends FunSuite {
         "img" -> s"${character5.getUnitName}.gif"
       )
     )
+  }
+  
+  test("Equals 2.0") {
+    println(character5.getMaxMana)
+    character5.setMana(100)
+    println(character5.getMaxMana)
   }
 }

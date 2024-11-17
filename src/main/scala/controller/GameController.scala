@@ -40,7 +40,12 @@ object GameController extends IGameController {
 
   def getCurrentGameUnitId: String = turnScheduler.unitInTurn.id
 
-  def decideNextGameUnitId: String = turnScheduler.deliverCompleteAB.tail.head.id
+  def decideNextGameUnitId: String = {
+    if (turnScheduler.deliverCompleteAB.isEmpty) {
+      turnScheduler.increaseActionBarForAll(100)
+    }
+    turnScheduler.deliverCompleteAB.head.id
+  }
 
   def findActionsByGameUnitId(id: String): Option[JsVal] = {
     val search = gameUnits.filter(u => u.id == id)
@@ -61,6 +66,7 @@ object GameController extends IGameController {
         "Action not found"
       } else {
         source.doAction(action.get, target)
+        source.setActionBar(0)
         "Action done"
       }
     } catch {
@@ -174,6 +180,8 @@ object GameController extends IGameController {
     }
   }
   panels = List(panel1, panel2, panel3, panel4)
+  
+  turnScheduler.increaseActionBarForAll(1000)
 
   def main(args: Array[String]): Unit = {
     GameApi.run(args)

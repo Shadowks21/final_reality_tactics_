@@ -56,8 +56,10 @@ class TurnScheduler {
 
   /** Gets the unit whose turn it is to act, if available. */
   def unitInTurn: Units = {
-    val completedUnits = deliverCompleteAB
-    completedUnits.head
+    if (deliverCompleteAB.isEmpty) {
+      increaseActionBarForAll(100)
+    }
+    deliverCompleteAB.head
   }
   
 }

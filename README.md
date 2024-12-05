@@ -1,4 +1,4 @@
-# Tarea 2 - Entrega Final 2 - Final Reality Tactics
+# Tarea 3 - Entrega Final 3 - Final Reality Tactics
 
 #### By Marcelo Zamorano
 
@@ -31,7 +31,7 @@ The project extensively uses **traits** to define generalized types, allowing fo
 
 ### Units
 
-All units in the game are built on traits that define a generalized structure for characters and enemies. For example, `ICharacter` is a trait that represents the most general form of a character, ensuring that each unit shares basic attributes like `name`, `hp`, `defense`, and `weight`. Specific types of units, such as `BlackMagician` or `WhiteWizard`, extend more specialized traits like `MagicCharacter` to add unique properties, such as `mana`.
+All units in the game are built on traits that define a generalized structure for characters and enemies. For example, `ICharacter` is a trait that represents the most general form of a character, ensuring that each unit shares basic attributes like `name`, `hp`, `defense`, and `weight`. Specific types of units, such as `BlackMage` or `WhiteMage`, extend more specialized traits like `MagicCharacter` to add unique properties, such as `mana`.
 
 This hierarchy ensures that all units in the game adhere to a common interface while allowing customization through concrete classes.
 
@@ -116,3 +116,137 @@ override def DD_exceptionsTarget(): Unit = {
 }
 ```
 In these examples, custom exceptions (NotSourceForThisAction and NotTargetForThisAction) are thrown when a unit attempts to perform an action for which it is not valid. This ensures that the game flow remains consistent and that errors are handled appropriately.
+
+## Observer Pattern
+
+The project uses the **Observer Pattern** in two cases,
+- When a unit dies. Here, the `player` acts as the observer and the `unit` as the observable. When a unit dies, the player is notified and the GameController removes the unit from the `turnScheduler's` list of units.
+- When all units of a player die. Here, the `GameController` acts as the observer and the `player` as the observable. When all units of a player die, the `GameController` is notified and then the message showed on the visualizer indicates that the game is over.
+
+For a more extensible and maintainable design, the project implements the **Observer Pattern** with generics.
+
+### Observer Pattern Example
+
+```scala
+val GC: GameController.type = new GameController
+val player: Player = new Player(50)
+val units: List[Units] = List(
+    new BlackMage("BlackMage",..., 51),
+    new WhiteMage("WhiteMage",..., 52)
+)
+player.attach(GC)
+for (unit <- units) {
+    player.addUnitToPlayer(unit) // Here we already attaching the player to the unit
+}
+// Here we are simulating the death of one unit.
+player.head.setHp(0)
+println(GC.getFinalMessage) // Stills being ""
+player(1).setHp(0)
+println(GC.getFinalMessage) // Now the message is like "The game is over"
+```
+
+The generics allow to only creat two trait and one abstract class to implement the observer pattern in the project.
+
+- **Observer[T]**: The `Observer` trait defines the `update` method that is called when the observable object changes state. In this case, the `Player` class is the observer and extends from `Observer[IUnit]`.
+- **Subject[T]**: The `Subject` trait defines methods to attach and detach observers, as well as notify them of changes. In this case, the `Units` class is the subject.
+- **AbstractSubject[T]**: The `AbstractSubject` class implements the `Subject` trait, providing concrete implementations for attaching, detaching, and notifying observers. In this case, the `Player` class extends `AbstractSubject[IUnit]`.
+
+
+## Factory Pattern (with a little bit of Singleton)
+
+The project uses the **Factory Pattern** to create instances of units and usable.
+The `GameObjectFactory` trait provides methods to create different types of units and usable based on the input parameters.
+This allows for centralized creation of objects and decouples the client code from the concrete classes.
+
+### Generics in Factory Pattern
+
+To make the code more extensible, the Factory design pattern was implemented with generics.
+This allowed me to establish highly extensible code for adding a class of type `IUnit` or `Usable`. The object-oriented programming system follows the same pattern as weapons and characters. There is a top-level trait `GameObjectFactory`, which defines a basic factory for `GameObjects`. This is parameterized by a ``[+T <: GameObject]``, allowing covariance in the T parameter and thus avoiding subtyping issues. Specifically, 2 traits and 2 abstract classes are created, again, just to provide a more refined type to the factories.
+
+- **UsableFactory**: The `UsableFactory` trait extends `GameObjectFactory[Usable]` and provides methods to create different types of usable items.
+- **UnitFactory**: The `IUnitFactory` trait extends `GameObjectFactory[IUnit]` and provides methods to create different types of units.
+- **AbstractUsableFactory**: The `AbstractUsableFactory` class implements the `UsableFactory` trait and is use only for continue the chain of inheritance.
+- **AbstractUnitFactory**: The `AbstractUnitFactory` class implements the `UnitFactory` trait and is use only for continue the chain of inheritance.
+
+Then, concrete factories like `BlackMageFactory` and `SwordFactory` extend these traits and provide specific implementations for creating instances of units and usable items.
+
+### Factory Pattern Example
+
+```scala
+trait IUnitFactory[+T <: IUnit] extends GameObjectFactory[T]
+
+class KnightFactory(val name: String = "Setzer", val hp: Int = 1000, val defense: Int = 300, val weight: Int = 200) extends AbstractIUnitFactory[Knight] {
+  
+  /**
+   * Creates a new Knight with the values of the factory.
+   * @return A new Knight with the values of the factory
+   */
+  override def create(): Knight = {
+    new Knight(name, hp, defense, weight, counterId.nextCounterId)
+  }
+}
+```
+
+Here, I used the default values for the parameters of the factory, so the user can create a new instance of the factory without passing any parameter. The `create` method creates a new instance of the `Knight` class with the values specified in the factory.
+
+### Clients
+
+I identified two clients in the project that use the Factory Pattern:
+
+- **ICharacter**: The `ICharacter` characters use the `UsableFactory` to create instances of weapons and potions that they can use in battle.
+- **Players**: The `Players` class uses the `IUnitFactory` to create instances of units that the player can control in the game.
+
+### Singleton Pattern
+
+The project also uses the **Singleton Pattern** in the `CounterId` object, which provides a unique identifier for each unit created. The `CounterId` object ensures that each unit has a unique identifier by incrementing a counter each time a new unit is created.
+
+### No Factory attribute needed
+
+The project does not require a factory attribute in the classes that use the factory pattern. Instead, the factory is passed as a parameter to the method that requires it. This approach allows for more flexibility and decouples the client code from the concrete factory classes.
+
+#### Example
+
+```scala
+class Knight(name: String, hp: Int, defense: Int, weight: Int, unit_id: Int) extends AbstractCharacter(name, hp, defense, weight, unit_id) {
+
+
+  /**
+   * Creates a new usable item using the provided factory and adds it to the character's inventory.
+   *
+   * @param factory The factory used to create the usable item.
+   * @tparam S The type of usable item to be created.
+   * @return The created usable item.
+   */
+  override def createUsable[S <: Usable](factory: UsableFactory[S]): S = {
+    factory match {
+      case factory: SwordFactory =>
+        val sword = factory.create()
+        addToInventory(List(sword))
+        sword
+      case factory: BowFactory =>
+        val bow = factory.create()
+        addToInventory(List(bow))
+        bow
+      case factory: DaggerFactory =>
+        val dagger = factory.create()
+        addToInventory(List(dagger))
+        dagger
+      case factory: HealingFactory =>
+        val healing = factory.create()
+        addToInventory(List(healing))
+        healing
+      case factory: StrengthFactory =>
+        val strength = factory.create()
+        addToInventory(List(strength))
+        strength
+      case _ => invalidFactoryType()
+    }
+  }
+}
+```
+
+Here resides the extensible code, the method `createUsable` is parameterized by a `UsableFactory[S]`, allowing the method to create any type of usable item. The method pattern matches on the factory type to determine which type of usable item to create.
+Note that the character only can create a weapon or a potion that is capable of using.
+# Conclusion
+
+The project implements several design patterns to create a flexible and extensible framework for a turn-based RPG combat system. By using traits, generics, and patterns like the Factory Pattern, Observer Pattern, and Singleton Pattern, the project achieves a modular design that allows for easy addition of new units, weapons, and actions. The use of custom exceptions and double dispatch ensures that interactions between different types of objects are handled safely and consistently. Overall, the project provides a solid foundation for building a complete game with complex interactions between units, weapons, and players.

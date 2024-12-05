@@ -1,7 +1,7 @@
 package model.panel
 
-import model.units.Enemies
-import model.units.characters.magic.WhiteWizard
+import model.units.Enemy
+import model.units.characters.magic.WhiteMage
 import model.units.characters.normal.Knight
 import munit.FunSuite
 import util.Json.{*,given}
@@ -15,8 +15,8 @@ class PanelsTest extends FunSuite{
   var panel4: Panels = _
 
   var character1: Knight = _
-  var enemies: Enemies = _
-  var wizard1: WhiteWizard = _
+  var enemies: Enemy = _
+  var wizard1: WhiteMage = _
 
   override def beforeEach(context: BeforeEach): Unit =
     panel1 = Panels(1,1,1)
@@ -24,8 +24,8 @@ class PanelsTest extends FunSuite{
     panel3 = Panels(0,1,3)
     panel4 = Panels(0,0,4)
     character1 = new Knight("Rubius", 100, 200, 300, 1)
-    enemies = new Enemies("Sponge Bob", 100, 200, 300, 400, 2)
-    wizard1 = new WhiteWizard("Gandalf", 100, 200, 300, 400, 3)
+    enemies = new Enemy("Sponge Bob", 100, 200, 400, 300, 2)
+    wizard1 = new WhiteMage("Gandalf", 100, 200, 300, 3, 400)
 
   test("addUnit") {
     panel1.addUnitToPanel(character1)
@@ -68,7 +68,7 @@ class PanelsTest extends FunSuite{
         "id" -> panel1.id,
         "x" -> panel1.getX,
         "y" -> panel1.getY,
-        "storage" -> JsArr(panel1.getUnits.map(_.toJson))
+        "storage" -> JsArr(panel1.getUnits.map(x => x.id).toList)
       )
     )
   }

@@ -1,7 +1,7 @@
 package model.usable
 
 import model.units.characters.ICharacter
-import model.units.characters.magic.{BlackMagician, IMagicCharacter}
+import model.units.characters.magic.{BlackMage, IMagicCharacter}
 import model.units.characters.normal.{Archer, Knight, Thief}
 import model.usable.potions.{Healing, MagicForce, Strength}
 import model.usable.weapons.magic.{Staff, Wand}
@@ -17,14 +17,14 @@ class UsableTest extends FunSuite {
   var character: Knight = new Knight("Gohan", 100, 200, 400, 6)
   var character1: Archer = new Archer("arquero", 100, 200, 300, 10)
   var character2: ICharacter = new Thief("ladrón", 100, 200, 300, 11)
-  var character3: IMagicCharacter = new BlackMagician("mago electrico", 100, 200, 300, 13, 500)
+  var character3: IMagicCharacter = new BlackMage("mago electrico", 100, 200, 300, 500, 13)
   var potion: Healing = new Healing("SuperPollo", 7)
   var potion2: Strength = new Strength("I'm steve", 12)
   var potion3: MagicForce = new MagicForce("I'm magical steve", 13)
   var weapon1: Sword = new Sword("Espada Z", 100, 100, Some(character), 8)
-  var weapon2: Wand = new Wand("Barita", 1, 2, Some(character1), 9, 3)
+  var weapon2: Wand = new Wand("Barita", 1, 2, 3, Some(character1), 9)
   var weapon3: Dagger = new Dagger("daga", 1, 2, Some(character2), 12)
-  var weapon4: Staff = new Staff("staff", 100, 200, Some(character3), 14, 100)
+  var weapon4: Staff = new Staff("staff", 100, 200, 100, Some(character3), 14)
   
   test("equals") {
     assert(!weapon1.equals(character))
@@ -54,13 +54,10 @@ class UsableTest extends FunSuite {
   }
 
   test("In addition, a magic weapon must have mana points") {
-    assertEquals(3, weapon2.getWeaponMana)
-    intercept[Exception] {
-      weapon1.getWeaponMana
-    }
+    assertEquals(3, weapon2.getMagicAttack)
   }
 
-  test("toJson") {
+  test("toJson for weapons") {
     assertEquals(weapon1.toJson,
     JsObj(
       "id" -> weapon1.id,
@@ -68,6 +65,15 @@ class UsableTest extends FunSuite {
         JsObj("name" -> "name", "value" -> weapon1.getUsableName),
         JsObj("attack" -> "attack", "value" -> weapon1.getWeaponAttack),
         JsObj("weight" -> "weight", "value" -> weapon1.getWeaponWeight))
+      )
+    )
+  }
+
+  test("toJson for potions") {
+    assertEquals(potion.toJson,
+    JsObj(
+      "id" -> potion.id,
+      "name" -> potion.getUsableName
       )
     )
   }

@@ -2,7 +2,7 @@ package model.actions.withusable
 
 import api.Target
 import model.actions.AbstractIAction
-import model.units.Units
+import model.units.IUnit
 import model.usable.Usable
 import util.Json.{*, given}
 
@@ -31,7 +31,7 @@ abstract class ActionWithUsable(name: String, action_id: Int)
     *   The Usable object to be added.
     */
   override def addUsable(other: Usable): Unit = {
-    usable = usable.appended(other)
+    usable = usable :+ other
   }
 
   /** Getter for the list of Usable objects associated with this action.
@@ -48,7 +48,7 @@ abstract class ActionWithUsable(name: String, action_id: Int)
     */
   override def toJson: JsObj = JsObj(
     "id" -> id,
-    "action" -> s"Attack→$name",
+    "action" -> s"With Usable Actions→$name",
     "targets" -> JsArr(usable.map(_.toJson))
   )
 
@@ -61,7 +61,7 @@ abstract class ActionWithUsable(name: String, action_id: Int)
     * @throws Exception
     *   always thrown to indicate this is not a move action.
     */
-  override def doMoveByUnit(target: Target, source: Units): Unit =
+  override def doMoveByUnit(target: Target, source: IUnit): Unit =
     throw Exception("This action is not the move action")
 
 }

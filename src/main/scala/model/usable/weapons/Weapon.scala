@@ -12,15 +12,15 @@ trait Weapon extends Usable with Target{
   /**
    * The attack power of the weapon.
    */
-  protected val attack: Int                  // The attack power of the weapon.
+  protected val attack: Int
   /**
    * The weight of the weapon.
    */
-  protected val weight: Int                  // The weight of the weapon.
+  protected val weight: Int
   /**
    * The owner of the weapon.
    */
-  protected var owner: Option[ICharacter]    // The character that currently owns the weapon.
+  protected var owner: Option[ICharacter]
 
   /**
    * Getter for the attack power of the weapon.
@@ -45,17 +45,4 @@ trait Weapon extends Usable with Target{
    * @param o The new owner of the weapon.
    */
   def setOwner(o: ICharacter): Unit
-
-  /**
-   * Identify if the weapon is magical or not
-   * @return true if the weapon is magical, false otherwise
-   */
-  def isMagic: Boolean
-
-  /**
-   * Obtains the magicDamage of the weapon
-   * @return the magicDamage of the weapon
-   */
-  def getWeaponMana: Int
 }
-

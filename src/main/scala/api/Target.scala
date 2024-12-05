@@ -1,8 +1,8 @@
 package api
 
 import model.panel.Panels
-import model.units.Units
-import model.units.characters.magic.{BlackMagician, IMagicCharacter, WhiteWizard}
+import model.units.IUnit
+import model.units.characters.magic.{BlackMage, IMagicCharacter, WhiteMage}
 import model.units.characters.normal.{Archer, Knight, Thief}
 
 /**
@@ -32,19 +32,19 @@ trait Target extends GameObject {
    * Sets the weapon for the black magician.
    * @param source The black magician setting the weapon.
    */
-  def SetWeaponByBlackMagician(source: BlackMagician): Unit
+  def SetWeaponByBlackMagician(source: BlackMage): Unit
   
   /**
    * Sets the weapon for the white wizard.
    * @param source The white wizard setting the weapon.
    */
-  def SetWeaponByWhiteWizard(source: WhiteWizard): Unit
+  def SetWeaponByWhiteWizard(source: WhiteMage): Unit
   
   /**
    * Consumes a potion by a unit.
    * @param source The unit consuming the potion.
    */
-  def ConsumePotionUnits(source: Units): Unit
+  def ConsumePotionUnits(source: IUnit): Unit
   
   /**
    * Consumes a potion by a magic character.
@@ -56,7 +56,7 @@ trait Target extends GameObject {
    * Receives an attack from a unit.
    * @param source The unit performing the attack.
    */
-  def receiveAttack(source: Units): Unit
+  def receiveAttack(source: IUnit): Unit
   
   /**
    * Receives a meteorite attack from a magic character.
@@ -87,7 +87,7 @@ trait Target extends GameObject {
    * @param source The unit performing the move action.
    * @param origin The panel from which the unit is moving.
    */
-  def receiveMove(source: Units, origin: Panels): Unit
+  def receiveMove(source: IUnit, origin: Panels): Unit
   
   /**
    * Handles exceptions specific to the Target.

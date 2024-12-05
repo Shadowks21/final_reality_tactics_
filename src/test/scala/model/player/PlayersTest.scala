@@ -1,7 +1,7 @@
 package model.player
 
-import model.units.{Enemies, Units}
-import model.units.characters.magic.{IMagicCharacter, WhiteWizard}
+import model.units.{Enemy, IUnit}
+import model.units.characters.magic.{IMagicCharacter, WhiteMage}
 import munit.FunSuite
 import model.units.characters.normal.{Knight, Thief}
 import util.Json.{*, given}
@@ -15,7 +15,7 @@ class PlayersTest extends FunSuite {
   val player2: Players = Players(3)
   var character1: Knight = new Knight("Hola",100,200,300, 1)
   var character2: Thief = new Thief("Ladron", 100, 200, 300, 2)
-  var character3: IMagicCharacter = new WhiteWizard("mago blanco", 100, 200, 300, 3, 400)
+  var character3: IMagicCharacter = new WhiteMage("mago blanco", 100, 200, 300, 400, 3)
 
   override def beforeEach(context: BeforeEach): Unit = player1 = new Players(4)
 
@@ -41,7 +41,7 @@ class PlayersTest extends FunSuite {
   test("toJson") {
     val listJson = player1.getUnits.map(character => character.toJson)
     assertEquals(player1.toJson,
-      JsObj("units" -> JsArr(listJson))
+      JsObj("characters" -> JsArr(listJson))
     )
   }
 }

@@ -2,7 +2,7 @@ package model.actions.withoutusable.spell
 
 import api.Target
 import model.exceptions.NotSourceForThisAction
-import model.units.characters.magic.WhiteWizard
+import model.units.characters.magic.WhiteMage
 
 /**
  * Abstract class representing black spells in the game. This class extends the Spells abstract class
@@ -19,6 +19,6 @@ abstract class BlackSpells(name: String, action_id: Int) extends Spells(name, ac
    * @param target The target of the black spell.
    * @param source The white wizard attempting to perform the black spell.
    */
-  override def doActionByWhiteWizard(target: Target, source: WhiteWizard): Unit = throw new NotSourceForThisAction("A white wizard can't use black magic")
+  override def doActionByWhiteWizard(target: Target, source: WhiteMage): Unit = throw new NotSourceForThisAction("A white wizard can't use black magic")
   
 }

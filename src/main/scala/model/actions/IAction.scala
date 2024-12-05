@@ -1,8 +1,8 @@
 package model.actions
 
 import api.{GameObject, Target}
-import model.units.{Enemies, Units}
-import model.units.characters.magic.{BlackMagician, WhiteWizard}
+import model.units.{Enemy, IUnit}
+import model.units.characters.magic.{BlackMage, WhiteMage}
 import model.units.characters.normal.{Archer, Knight, Thief}
 
 
@@ -37,7 +37,7 @@ trait IAction extends GameObject {
    * @param target the target of the action.
    * @param source the source of the action.
    */
-  def doActionByEnemies(target: Target, source: Enemies): Unit
+  def doActionByEnemies(target: Target, source: Enemy): Unit
 
   /**
    * Action doer for Knight.
@@ -61,25 +61,25 @@ trait IAction extends GameObject {
   def doActionByThief(target: Target, source: Thief): Unit
 
   /**
-   * Action doer for WhiteWizard.
+   * Action doer for WhiteMage.
    * @param target the target of the action.
    * @param source the source of the action.
    */
-  def doActionByWhiteWizard(target: Target, source: WhiteWizard): Unit
+  def doActionByWhiteWizard(target: Target, source: WhiteMage): Unit
   
   /**
-   * Action doer for BlackMagician.
+   * Action doer for BlackMage.
    * @param target the target of the action.
    * @param source the source of the action.
    */
-  def doActionByBlackMagician(target: Target, source: BlackMagician): Unit
+  def doActionByBlackMagician(target: Target, source: BlackMage): Unit
   
   /**
    * Move action doer for Units.
    * @param target the target of the action.
    * @param source the source of the action.
    */
-  def doMoveByUnit(target: Target, source: Units): Unit
+  def doMoveByUnit(target: Target, source: IUnit): Unit
   
 }
 

@@ -2,7 +2,7 @@ package model.actions.withoutusable.spell
 
 import api.Target
 import model.exceptions.{NotEnoughMana, NotWeaponEquipped}
-import model.units.characters.magic.{BlackMagician, IMagicCharacter}
+import model.units.characters.magic.{BlackMage, IMagicCharacter}
 
 /**
  * Class representing the Thunder action in the game. This action does not involve any usable objects,
@@ -32,7 +32,7 @@ class Thunder(name: String, action_id: Int) extends BlackSpells(name, action_id)
    * @throws NotMagic          if the source does not have a magic weapon equipped.
    * @throws NotEnoughMana     if the source does not have enough mana.
    */
-  override def doActionByBlackMagician(target: Target, source: BlackMagician): Unit = {
+  override def doActionByBlackMagician(target: Target, source: BlackMage): Unit = {
     weaponRequired(source)
     magicWeaponRequired(source)
     NoEnoughMana(source)

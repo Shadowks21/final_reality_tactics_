@@ -1,7 +1,7 @@
 package model.usable.weapons.magic
 
 import model.units.characters.ICharacter
-import model.units.characters.magic.{BlackMagician, WhiteWizard}
+import model.units.characters.magic.{BlackMage, WhiteMage}
 import model.units.characters.normal.{Archer, Knight, Thief}
 
 
@@ -17,7 +17,7 @@ import model.units.characters.normal.{Archer, Knight, Thief}
  * @param usable_id The unique identifier for the wand.
  * @param magic_attack The magical attack power of the wand.
  */
-class Wand(name: String, attack: Int, weight: Int, owner: Option[ICharacter], usable_id: Int, magic_attack: Int) extends MagicWeapon(name, attack, weight, owner, usable_id, magic_attack) {
+class Wand(name: String, attack: Int, weight: Int, magic_attack: Int, owner: Option[ICharacter], usable_id: Int) extends MagicWeapon(name, attack, weight, magic_attack, owner, usable_id) {
 
   /**
    * Throws an exception indicating that a Knight cannot equip the wand.
@@ -44,7 +44,7 @@ class Wand(name: String, attack: Int, weight: Int, owner: Option[ICharacter], us
    * Sets the wand for a White Wizard.
    * @param source The White Wizard equipping the wand.
    */
-  override def SetWeaponByWhiteWizard(source: WhiteWizard): Unit = {
+  override def SetWeaponByWhiteWizard(source: WhiteMage): Unit = {
     setOwner(source)
     source.setWeapon(this)
   }
@@ -53,6 +53,6 @@ class Wand(name: String, attack: Int, weight: Int, owner: Option[ICharacter], us
    * Sets the wand for a Black Magician.
    * @param source The Black Magician equipping the wand.
    */
-  override def SetWeaponByBlackMagician(source: BlackMagician): Unit = source.setWeapon(this)
+  override def SetWeaponByBlackMagician(source: BlackMage): Unit = source.setWeapon(this)
 }
 

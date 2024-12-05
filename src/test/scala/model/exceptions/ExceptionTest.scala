@@ -1,12 +1,12 @@
 package model.exceptions
 
 import munit.FunSuite
-import model.actions.withoutusable.Move
+import model.actions.withoutusable.{Attack, Move}
 import model.actions.withoutusable.spell.{Meteorite, Purification, Recovery, Thunder}
-import model.actions.withusable.{Attack, ConsumePotion, SetWeapon}
+import model.actions.withusable.{ConsumePotion, SetWeapon}
 import model.panel.Panels
-import model.units.{Enemies, Units}
-import model.units.characters.magic.{BlackMagician, IMagicCharacter, WhiteWizard}
+import model.units.{Enemy, IUnit}
+import model.units.characters.magic.{BlackMage, IMagicCharacter, WhiteMage}
 import model.units.characters.normal.{Archer, Knight, Thief}
 import model.usable.potions.{Healing, MagicForce, Mana, Potion, Strength}
 import model.usable.weapons.magic.{Staff, Wand}
@@ -15,9 +15,9 @@ import model.usable.weapons.common.{Bow, Dagger, Sword}
 class ExceptionTest extends FunSuite {
 
   var knight: Knight = _
-  var blackmagician: BlackMagician = _
-  var whitewizard: WhiteWizard = _
-  var enemies: Enemies = _
+  var blackmagician: BlackMage = _
+  var whitewizard: WhiteMage = _
+  var enemies: Enemy = _
   var thief: Thief = _
   var archer: Archer = _
   var panels1: Panels = _
@@ -41,8 +41,8 @@ class ExceptionTest extends FunSuite {
   var bow: Bow = _
   var dagger: Dagger = _
   var thunder: Thunder = _
-  var gameUnits: Vector[Units] = Vector.empty
-  var targetsCommonUnits: Vector[Units] = Vector.empty
+  var gameUnits: Vector[IUnit] = Vector.empty
+  var targetsCommonUnits: Vector[IUnit] = Vector.empty
   var targetsMagicUnits: Vector[IMagicCharacter] = Vector.empty
   var targetsPanels: Vector[Panels] = Vector.empty
   var targetsPotion: Vector[Potion] = Vector.empty
@@ -51,16 +51,16 @@ class ExceptionTest extends FunSuite {
     knight = new Knight("Roku", 100, 30, 300, 1)
     move = new Move("Move", 2)
     meteorite = new Meteorite("Meteorite", 3)
-    blackmagician = new BlackMagician("Electric wizard", 100, 30, 300, 4, 400)
-    whitewizard = new WhiteWizard("Gandalf", 100, 30, 200, 9, 400)
-    enemies = new Enemies("Enemies?", 100, 30, 100, 400, 10)
+    blackmagician = new BlackMage("Electric wizard", 100, 30, 300, 400, 4)
+    whitewizard = new WhiteMage("Gandalf", 100, 30, 200, 400, 9)
+    enemies = new Enemy("Enemies?", 100, 30, 400, 100, 10)
     panels1 = new Panels(1, 1, 5)
     panels2 = new Panels(1, 0, 6)
     panels3 = new Panels(0, 1, 7)
     panels4 = new Panels(0, 0, 8)
     sword = new Sword("Z sword", 100, 100, None, 11)
-    staff = new Staff("Staff", 100, 50, None, 12, 400)
-    wand = new Wand("Wand", 100, 50, None, 13, 400)
+    staff = new Staff("Staff", 100, 50, 400, None, 12)
+    wand = new Wand("Wand", 100, 50, 400, None, 13)
     consumepotion = new ConsumePotion("GluGlu", 14)
     setweapon = new SetWeapon("Equip", 15)
     healing = new Healing("Heal", 16)
@@ -82,7 +82,7 @@ class ExceptionTest extends FunSuite {
     targetsPotion = Vector(healing, magicforce, mana, strength)
   }
 
-  test("Thief and BlackMagician can't equip a Bow") {
+  test("Thief and BlackMage can't equip a Bow") {
     intercept[Exception] {
       thief.doAction(setweapon, bow)
     }
@@ -91,7 +91,7 @@ class ExceptionTest extends FunSuite {
     }
   }
 
-  test("WhiteWizard and Archer can't equip a Dagger") {
+  test("WhiteMage and Archer can't equip a Dagger") {
     intercept[Exception] {
       whitewizard.doAction(setweapon, dagger)
     }
@@ -100,7 +100,7 @@ class ExceptionTest extends FunSuite {
     }
   }
 
-  test("WhiteWizard and BlackMagician can't equip a Sword") {
+  test("WhiteMage and BlackMage can't equip a Sword") {
     intercept[Exception] {
       whitewizard.doAction(setweapon, sword)
     }
@@ -309,6 +309,9 @@ class ExceptionTest extends FunSuite {
     }
     interceptMessage[Exception]("This action is not the move action") {
       setweapon.doMoveByUnit(panels1, knight)
+    }
+    interceptMessage[Exception]("This action is not the move action") {
+      attack.doMoveByUnit(panels1, knight)
     }
   }
 

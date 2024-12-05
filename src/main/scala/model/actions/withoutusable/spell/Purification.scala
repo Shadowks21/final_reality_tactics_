@@ -1,7 +1,7 @@
 package model.actions.withoutusable.spell
 import api.Target
 import model.exceptions.NotEnoughMana
-import model.units.characters.magic.{IMagicCharacter, WhiteWizard}
+import model.units.characters.magic.{IMagicCharacter, WhiteMage}
 
 /**
  * Class representing the Purification action in the game. This action does not involve any usable objects,
@@ -31,7 +31,7 @@ class Purification(name: String, action_id: Int) extends WhiteSpells(name, actio
    * @throws NotMagic          if the source does not have a magic weapon equipped.
    * @throws NotEnoughMana     if the source does not have enough mana.
    */
-  override def doActionByWhiteWizard(target: Target, source: WhiteWizard): Unit = {
+  override def doActionByWhiteWizard(target: Target, source: WhiteMage): Unit = {
     weaponRequired(source)
     magicWeaponRequired(source)
     NoEnoughMana(source)

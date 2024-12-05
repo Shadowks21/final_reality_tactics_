@@ -1,5 +1,5 @@
 package model.usable.potions
-import model.units.Units
+import model.units.IUnit
 import model.units.characters.ICharacter
 import model.units.characters.magic.IMagicCharacter
 
@@ -27,5 +27,5 @@ class Mana(name: String, usable_id: Int) extends AbstractPotion(name, usable_id)
    *
    * @param source The unit attempting to consume the potion.
    */
-  override def ConsumePotionUnits(source: Units): Unit = cantUseThisPotion()
+  override def ConsumePotionUnits(source: IUnit): Unit = cantUseThisPotion()
 }

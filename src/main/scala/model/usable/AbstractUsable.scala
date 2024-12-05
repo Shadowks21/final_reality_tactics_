@@ -1,8 +1,10 @@
 package model.usable
 import model.exceptions.NotTargetForThisAction
 import model.panel.Panels
-import model.units.Units
+import model.units.IUnit
 import model.units.characters.magic.IMagicCharacter
+
+import java.util.Objects
 
 /**
  * Abstract class that represents a usable item in the game.
@@ -36,13 +38,13 @@ abstract class AbstractUsable(protected val name: String, protected val usable_i
    * Method that throws an exception because a usable is not a unit.
    * @param source The unit performing the attack.
    */
-  override def receiveAttack(source: Units): Unit = DD_exceptionsTarget()
+  override def receiveAttack(source: IUnit): Unit = DD_exceptionsTarget()
   
   /**
    * Method that throws an exception because a usable is not a panel.
    * @param source The unit performing the move.
    */
-  override def receiveMove(source: Units, origin: Panels): Unit = DD_exceptionsTarget()
+  override def receiveMove(source: IUnit, origin: Panels): Unit = DD_exceptionsTarget()
   
   /**
    * Method that throws an exception because a usable is not a potion.
@@ -68,4 +70,16 @@ abstract class AbstractUsable(protected val name: String, protected val usable_i
    */
   override def receiveThunder(source: IMagicCharacter): Unit = DD_exceptionsTarget()
   
+  /**
+   * Checks equality between this weapon and another object.
+   *
+   * @param obj The object to compare with.
+   * @return True if the object is a weapon and has the same attributes, otherwise false.
+   */
+  override def equals(obj: Any): Boolean = {
+    obj match {
+      case m: Usable => m.## == this.##
+      case _ => false
+    }
+  }
 }

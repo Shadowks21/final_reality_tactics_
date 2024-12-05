@@ -1,6 +1,8 @@
 package model.actions.withoutusable
 
+import api.Target
 import model.actions.AbstractIAction
+import model.units.IUnit
 import util.Json.{*, given}
 
 /**
@@ -19,8 +21,18 @@ abstract class ActionWithOutUsable(name: String, action_id: Int) extends Abstrac
    */
   override def toJson: JsObj = JsObj(
     "id" -> id,
-    "action" -> s"Attack→${name}"
+    "action" -> s"Attack/Move/Spells→$name"
   )
-  
+
+  /**
+   * Throws an exception indicating that this action is not a move action.
+   * Is initializes here for abstract code. In the Move class it is overridden.
+   *
+   * @param target The target of the move action.
+   * @param source The unit attempting to move.
+   */
+  override def doMoveByUnit(target: Target, source: IUnit): Unit = {
+    throw new Exception("This action is not the move action")
+  }
 }
 

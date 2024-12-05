@@ -1,6 +1,7 @@
 package model.units.characters
 
-import model.units.Units
+import model.factory.usable.UsableFactory
+import model.units.IUnit
 import model.usable.Usable
 import model.usable.weapons.Weapon
 
@@ -8,7 +9,7 @@ import model.usable.weapons.Weapon
  * Trait for Characters, extends from the trait Units. This trait represents every character in the game.
  * Characters have a weapon and an inventory, and can set a new weapon.
  */
-trait ICharacter extends Units {
+trait ICharacter extends IUnit {
   
   /**
    * The weapon currently equipped by the character, if any.
@@ -35,11 +36,25 @@ trait ICharacter extends Units {
    * @return A list of Usable items in the inventory.
    */
   def getInventory: List[Usable]
-
+  
   /**
    * Setter for the weapon. Sets the weapon of the character.
    * @param w The weapon to be equipped by the character.
    */
   def setWeapon(w: Weapon): Unit
+
+  /**
+   * Setter for the inventory. Sets the inventory of the character.
+   * @param i The list of usable items to be added to the inventory.
+   */
+  def addToInventory(i: List[Usable]): Unit
+
+  /**
+   * Creates a new instance of a usable item.
+   * @param factory The factory that will create the usable item.
+   * @tparam S The type of usable item to be created.
+   * @return The new usable item.
+   */
+  def createUsable[S <: Usable](factory: UsableFactory[S]): S
 }
 

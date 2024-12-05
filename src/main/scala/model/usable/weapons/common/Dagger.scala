@@ -1,7 +1,7 @@
 package model.usable.weapons.common
 
 import model.units.characters.ICharacter
-import model.units.characters.magic.{BlackMagician, WhiteWizard}
+import model.units.characters.magic.{BlackMage, WhiteMage}
 import model.units.characters.normal.{Archer, Knight, Thief}
 import model.usable.weapons.AbstractWeapon
 
@@ -45,13 +45,13 @@ class Dagger(name: String, attack: Int, weight: Int, owner: Option[ICharacter], 
    * Throws an exception indicating that a White Wizard cannot equip the dagger.
    * @param source The White Wizard attempting to equip the dagger.
    */
-  override def SetWeaponByWhiteWizard(source: WhiteWizard): Unit =  cantEquipWeapon()
+  override def SetWeaponByWhiteWizard(source: WhiteMage): Unit =  cantEquipWeapon()
   
   /**
    * Sets the dagger for a Black Magician.
    * @param source The Black Magician setting the weapon.
    */
-  override def SetWeaponByBlackMagician(source: BlackMagician): Unit = {
+  override def SetWeaponByBlackMagician(source: BlackMage): Unit = {
     setOwner(source)
     source.setWeapon(this)
   }

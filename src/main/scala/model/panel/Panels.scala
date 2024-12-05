@@ -2,8 +2,8 @@ package model.panel
 
 import api.{GameObject, Target}
 import model.exceptions.{NotNearPanel, NotTargetForThisAction}
-import model.units.Units
-import model.units.characters.magic.{BlackMagician, IMagicCharacter, WhiteWizard}
+import model.units.IUnit
+import model.units.characters.magic.{BlackMage, IMagicCharacter, WhiteMage}
 import model.units.characters.normal.{Archer, Knight, Thief}
 import util.Json.{*, given}
 
@@ -20,7 +20,7 @@ import scala.collection.mutable.ArrayBuffer
  */
 class Panels(private val x: Int, private val y: Int, private val panel_id: Int) extends GameObject with Target {
 
-  private val units: ArrayBuffer[Units] = ArrayBuffer.empty // Collection of units on the panel
+  private val units: ArrayBuffer[IUnit] = ArrayBuffer.empty // Collection of units on the panel
 
   /**
    * Getter for the x-coordinate of the panel.
@@ -41,7 +41,7 @@ class Panels(private val x: Int, private val y: Int, private val panel_id: Int) 
    *
    * @return An ArrayBuffer containing the units on the panel.
    */
-  def getUnits: ArrayBuffer[Units] = units
+  def getUnits: ArrayBuffer[IUnit] = units
 
   /**
    * Checks if this panel is near another panel.
@@ -62,7 +62,7 @@ class Panels(private val x: Int, private val y: Int, private val panel_id: Int) 
    * @param unit The unit to be added to the panel.
    * @throws Exception if the unit is already in a panel.
    */
-  def addUnitToPanel(unit: Units): Unit = {
+  def addUnitToPanel(unit: IUnit): Unit = {
     if (unit.getPanel.isDefined) {
       throw Exception("The unit is already in a panel")
     }
@@ -77,7 +77,7 @@ class Panels(private val x: Int, private val y: Int, private val panel_id: Int) 
    *
    * @param unit unit to be removed from the panel.
    */
-  private def removeUnit(unit: Units): Unit = {
+  private def removeUnit(unit: IUnit): Unit = {
     units.remove(units.indexOf(unit))
     unit.setPanel(None)
   }
@@ -99,7 +99,7 @@ class Panels(private val x: Int, private val y: Int, private val panel_id: Int) 
       "id" -> id,
       "x" -> x,
       "y" -> y,
-      "storage" -> JsArr(units.map(_.toJson))
+      "storage" -> JsArr(units.map(x => x.id).toList)
     )
   }
 
@@ -110,7 +110,7 @@ class Panels(private val x: Int, private val y: Int, private val panel_id: Int) 
    * @param origin The panel from which the unit is moving.
    * @throws NotNearPanel if the target panel is not adjacent to the origin panel.
    */
-  override def receiveMove(source: Units, origin: Panels): Unit = {
+  override def receiveMove(source: IUnit, origin: Panels): Unit = {
     /* At this point, we know that the source is in the origin panel
     * Otherwise, the program would stop on the second call of the double dispatch */
     if (this.near(origin)) {
@@ -155,7 +155,7 @@ class Panels(private val x: Int, private val y: Int, private val panel_id: Int) 
    *
    * @param source The unit attempting to consume a potion.
    */
-  override def ConsumePotionUnits(source: Units): Unit = DD_exceptionsTarget()
+  override def ConsumePotionUnits(source: IUnit): Unit = DD_exceptionsTarget()
 
   /**
    * Throws an exception indicating that the panel cannot receive purification.
@@ -169,7 +169,7 @@ class Panels(private val x: Int, private val y: Int, private val panel_id: Int) 
    *
    * @param source The black magician attempting to set a weapon.
    */
-  override def SetWeaponByBlackMagician(source: BlackMagician): Unit = DD_exceptionsTarget()
+  override def SetWeaponByBlackMagician(source: BlackMage): Unit = DD_exceptionsTarget()
 
   /**
    * Throws an exception indicating that the panel cannot receive recovery.
@@ -211,13 +211,13 @@ class Panels(private val x: Int, private val y: Int, private val panel_id: Int) 
    *
    * @param source The white wizard attempting to set a weapon.
    */
-  override def SetWeaponByWhiteWizard(source: WhiteWizard): Unit = DD_exceptionsTarget()
+  override def SetWeaponByWhiteWizard(source: WhiteMage): Unit = DD_exceptionsTarget()
 
   /**
    * Throws an exception indicating that the panel cannot receive an attack.
    *
    * @param source The unit attempting to attack the panel.
    */
-  override def receiveAttack(source: Units): Unit = DD_exceptionsTarget()
+  override def receiveAttack(source: IUnit): Unit = DD_exceptionsTarget()
 }
 

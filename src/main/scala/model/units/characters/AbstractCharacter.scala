@@ -2,10 +2,19 @@ package model.units.characters
 
 import api.{Source, Target}
 import model.actions.IAction
+import model.actions.withoutusable.{Attack, Move}
+import model.actions.withusable.{ConsumePotion, SetWeapon}
+import model.exceptions.InvalidFactoryType
+import model.factory.GameObjectFactory
+import model.factory.usable.UsableFactory
+import model.factory.usable.potion.{HealingFactory, MagicForceFactory, ManaFactory, StrengthFactory}
+import model.factory.usable.weapon.{BowFactory, DaggerFactory, StaffFactory, SwordFactory, WandFactory}
 import model.units.characters.magic.IMagicCharacter
-import model.units.{AbstractUnit, Units}
+import model.units.{AbstractUnit, IUnit}
 import model.usable.Usable
+import model.usable.potions.Potion
 import model.usable.weapons.Weapon
+import model.usable.weapons.magic.IMagicWeapon
 import util.Json.{*, given}
 
 /**
@@ -80,10 +89,24 @@ abstract class AbstractCharacter(name: String, hp: Int, defense: Int,
    */
   override def setWeapon(w: Weapon): Unit = {
     weapon = Some(w)
-    inventory = inventory :+ w
-    if (weapon.get.isMagic) {
-      current_magicDamage = weapon.get.getWeaponMana
+    w match {
+      case w: IMagicWeapon => current_magicDamage = w.getMagicAttack
+      case _ =>
     }
+  }
+
+  /**
+   * Setter for the inventory. Adds a list of usable items to the character's inventory.
+   * @param i The list of usable items to be added to the inventory.
+   */
+  override def addToInventory(i: List[Usable]): Unit = inventory =  inventory ++ i
+
+  /**
+   * Throws an exception indicating that the character cannot use the factory type.
+   * @return The exception indicating that the character cannot use the factory type.
+   */
+  def invalidFactoryType(): Nothing = {
+    throw new InvalidFactoryType("This character cannot use this factory. The usable type is incompatible.")
   }
 
   /**
@@ -117,11 +140,21 @@ abstract class AbstractCharacter(name: String, hp: Int, defense: Int,
       "id" -> id,
       "attributes" -> JsArr(
         JsObj("name" -> "name", "value" -> name),
-        JsObj("hp" -> "hp", "value" -> hp),
-        JsObj("defense" -> "defense", "value" -> defense),
-        JsObj("weight" -> "weight", "value" -> weight)
+        JsObj("name" -> "hp", "value" -> hp),
+        JsObj("name" -> "defense", "value" -> defense),
+        JsObj("name" -> "weight", "value" -> weight)
       ),
       "img" -> s"$name.gif"
     )
   }
+
+  /**
+   * Action list for the character. The character can move, attack, consume a potion, or set a weapon.
+   */
+  override val actions: List[IAction] = List(
+    Move("Move", 2),
+    Attack("Attack", 4),
+    ConsumePotion("Consume Potion", 5),
+    SetWeapon("Set Weapon", 6)
+  )
 }

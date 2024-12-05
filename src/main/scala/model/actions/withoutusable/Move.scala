@@ -2,8 +2,8 @@ package model.actions.withoutusable
 
 import api.Target
 import model.exceptions.NotInPanel
-import model.units.{Enemies, Units}
-import model.units.characters.magic.{BlackMagician, WhiteWizard}
+import model.units.{Enemy, IUnit}
+import model.units.characters.magic.{BlackMage, WhiteMage}
 import model.units.characters.normal.{Archer, Knight, Thief}
 
 /**
@@ -23,7 +23,7 @@ class Move(name: String, action_id: Int) extends ActionWithOutUsable(name, actio
    * @param source The unit to be moved.
    * @throws NotInPanel if the unit is not in a panel.
    */
-  override def doMoveByUnit(target: Target, source: Units): Unit = {
+  override def doMoveByUnit(target: Target, source: IUnit): Unit = {
     if (source.getPanel.isDefined) target.receiveMove(source, source.getPanel.get)
     else throw new NotInPanel()
   }
@@ -34,7 +34,7 @@ class Move(name: String, action_id: Int) extends ActionWithOutUsable(name, actio
    * @param target The target location to move the black magician to.
    * @param source The black magician to be moved.
    */
-  override def doActionByBlackMagician(target: Target, source: BlackMagician): Unit = doMoveByUnit(target, source)
+  override def doActionByBlackMagician(target: Target, source: BlackMage): Unit = doMoveByUnit(target, source)
 
   /**
    * Moves a white wizard to a target location.
@@ -42,7 +42,7 @@ class Move(name: String, action_id: Int) extends ActionWithOutUsable(name, actio
    * @param target The target location to move the white wizard to.
    * @param source The white wizard to be moved.
    */
-  override def doActionByWhiteWizard(target: Target, source: WhiteWizard): Unit = doMoveByUnit(target, source)
+  override def doActionByWhiteWizard(target: Target, source: WhiteMage): Unit = doMoveByUnit(target, source)
 
   /**
    * Moves an archer to a target location.
@@ -74,7 +74,7 @@ class Move(name: String, action_id: Int) extends ActionWithOutUsable(name, actio
    * @param target The target location to move the enemies to.
    * @param source The enemies to be moved.
    */
-  override def doActionByEnemies(target: Target, source: Enemies): Unit = doMoveByUnit(target, source)
+  override def doActionByEnemies(target: Target, source: Enemy): Unit = doMoveByUnit(target, source)
 
 }
 

@@ -1,8 +1,8 @@
 package model.actions.withusable
 import api.Target
 import model.actions.IAction
-import model.units.Enemies
-import model.units.characters.magic.{BlackMagician, WhiteWizard}
+import model.units.Enemy
+import model.units.characters.magic.{BlackMage, WhiteMage}
 import model.units.characters.normal.{Archer, Knight, Thief}
 import model.usable.weapons.Weapon
 
@@ -21,11 +21,11 @@ class SetWeapon(name: String, action_id: Int) extends ActionWithUsable(name, act
 
   override def doActionByThief(target: Target, source: Thief): Unit = target.SetWeaponByThief(source)
 
-  override def doActionByWhiteWizard(target: Target, source: WhiteWizard): Unit = target.SetWeaponByWhiteWizard(source)
+  override def doActionByWhiteWizard(target: Target, source: WhiteMage): Unit = target.SetWeaponByWhiteWizard(source)
 
-  override def doActionByBlackMagician(target: Target, source: BlackMagician): Unit = target.SetWeaponByBlackMagician(source)
+  override def doActionByBlackMagician(target: Target, source: BlackMage): Unit = target.SetWeaponByBlackMagician(source)
 
-  override def doActionByEnemies(target: Target, source: Enemies): Unit = source.DD_exceptionsSource()
+  override def doActionByEnemies(target: Target, source: Enemy): Unit = source.DD_exceptionsSource()
 }
 
 

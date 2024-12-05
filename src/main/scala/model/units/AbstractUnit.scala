@@ -2,10 +2,12 @@ package model.units
 
 import model.actions.IAction
 import model.exceptions.{NotMagic, NotSourceForThisAction, NotTargetForThisAction, PositiveHp}
+import model.observer.{Observer, AbstractSubject}
 import model.panel.Panels
 import model.units.characters.ICharacter
-import model.units.characters.magic.{BlackMagician, IMagicCharacter, WhiteWizard}
+import model.units.characters.magic.{BlackMage, IMagicCharacter, WhiteMage}
 import model.units.characters.normal.{Archer, Knight, Thief}
+
 import java.util.Objects
 import scala.language.postfixOps
 
@@ -18,17 +20,12 @@ import scala.language.postfixOps
  * @param unit_id The id of the Unit.
  */
 abstract class AbstractUnit(protected val name: String, protected var hp: Int, protected var defense: Int,
-                            protected val weight: Int, protected val unit_id: Int) extends Units {
+                            protected val weight: Int, protected val unit_id: Int) extends IUnit {
 
   /**
    * This variable represents the action bar of the Unit. Starts from zero for any unit.
    */
   var actionBar: Double = 0
-
-  /**
-   * This variable represents the actions available to the Unit.
-   */
-  var actions: Vector[IAction] = Vector.empty
 
   /**
    * This variable represents the maximum health points of the Unit.
@@ -94,12 +91,6 @@ abstract class AbstractUnit(protected val name: String, protected var hp: Int, p
   override def getPanel: Option[Panels] = panel
 
   /**
-   * Getter for the actions. Obtains the actions available to the unit.
-   * @return A vector of actions available to the unit.
-   */
-  override def getActions: Vector[IAction] = actions
-
-  /**
    * Setter for the health points. Updates the value of the health points.
    * @param h The new value to set for the health points.
    */
@@ -107,6 +98,7 @@ abstract class AbstractUnit(protected val name: String, protected var hp: Int, p
     if (h <= 0) {
       hp = 0
       isAlive = false
+      notifyObservers(this)
     } else {
       isAlive = true
       hp = if (h > maxHp) maxHp else h
@@ -124,12 +116,6 @@ abstract class AbstractUnit(protected val name: String, protected var hp: Int, p
    * @param p An option containing the new panel for the unit.
    */
   override def setPanel(p: Option[Panels]): Unit = panel = p
-
-  /**
-   * Setter for the actions. Updates the actions available to the unit.
-   * @param a A vector of new actions available to the unit.
-   */
-  override def setActions(a: Vector[IAction]): Unit = actions = a
 
   /**
    * Setter for the defense points. Updates the value of the defense points.
@@ -158,7 +144,7 @@ abstract class AbstractUnit(protected val name: String, protected var hp: Int, p
    */
   override def equals(obj: Any): Boolean = {
     obj match {
-      case m: ICharacter => m.hashCode() == this.hashCode
+      case m: IUnit => m.hashCode == this.hashCode
       case _ => false
     }
   }
@@ -213,21 +199,21 @@ abstract class AbstractUnit(protected val name: String, protected var hp: Int, p
    *
    * @param source The unit attempting to consume a potion.
    */
-  override def ConsumePotionUnits(source: Units): Unit = DD_exceptionsTarget()
+  override def ConsumePotionUnits(source: IUnit): Unit = DD_exceptionsTarget()
   
   /**
    * Throws an exception indicating that the unit is not a target for set weapon by black magician.
    *
    * @param source The black magician attempting to set a weapon.
    */
-  override def SetWeaponByBlackMagician(source: BlackMagician): Unit = DD_exceptionsTarget()
+  override def SetWeaponByBlackMagician(source: BlackMage): Unit = DD_exceptionsTarget()
   
   /**
    * Throws an exception indicating that the unit is not a target for set weapon by white wizard.
    *
    * @param source The white wizard attempting to set a weapon.
    */
-  override def SetWeaponByWhiteWizard(source: WhiteWizard): Unit = DD_exceptionsTarget()
+  override def SetWeaponByWhiteWizard(source: WhiteMage): Unit = DD_exceptionsTarget()
   
   /**
    * Throws an exception indicating that the unit is not a target for set weapon by archer.
@@ -256,7 +242,7 @@ abstract class AbstractUnit(protected val name: String, protected var hp: Int, p
    * @param source The unit attempting to move.
    * @param origin The panel from which the unit is moving.
    */
-  override def receiveMove(source: Units, origin: Panels): Unit = DD_exceptionsTarget()
+  override def receiveMove(source: IUnit, origin: Panels): Unit = DD_exceptionsTarget()
   
   /**
    * Throws an exception indicating that the unit is not a target for meteorite action.
@@ -280,7 +266,7 @@ abstract class AbstractUnit(protected val name: String, protected var hp: Int, p
    * Handles the reception of a physical attack from another unit.
    * @param source The unit performing the attack.
    */
-  override def receiveAttack(source: Units): Unit = {
+  override def receiveAttack(source: IUnit): Unit = {
     positiveHP()
     setHp(this.getUnitHp - (source.getAttack - source.getUnitDefense))
   }

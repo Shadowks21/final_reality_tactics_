@@ -4,8 +4,9 @@ import api.Target
 import model.actions.withoutusable.ActionWithOutUsable
 import model.exceptions.{NotMagic, NotSourceForThisAction, NotWeaponEquipped}
 import model.units.characters.magic.IMagicCharacter
-import model.units.{Enemies, Units}
+import model.units.{Enemy, IUnit}
 import model.units.characters.normal.{Archer, Knight, Thief}
+import model.usable.weapons.common.ICommonWeapon
 
 /**
  * Abstract class representing spells in the game. This class extends the ActionWithOutUsable abstract class
@@ -41,13 +42,18 @@ abstract class Spells(name: String, action_id: Int) extends ActionWithOutUsable(
   }
   
   /**
-   * Checks if the source has a magic weapon equipped.
+   * Checks if the source has a magic weapon equipped (we already asume that the source has a weapon equipped).
+   * This function is uses to save code lines, that's why I use pattern matching.
    *
    * @param source The magic character attempting to perform the spell.
    * @throws NotMagic if the source does not have a magic weapon equipped.
    */
   protected def magicWeaponRequired(source: IMagicCharacter): Unit = {
-    if (!source.getWeapon.get.isMagic) throw new NotMagic("Is required a magic weapon to do this spell")
+    val weapon = source.getWeapon.get
+    weapon match {
+      case  weapon: ICommonWeapon => throw new NotMagic("Is required a magic weapon to do this spell")
+      case _ =>
+    }
   }
   
   /**
@@ -80,15 +86,5 @@ abstract class Spells(name: String, action_id: Int) extends ActionWithOutUsable(
    * @param target The target of the spell.
    * @param source The enemies attempting to perform the spell.
    */
-  override def doActionByEnemies(target: Target, source: Enemies): Unit = CantDoSpell()
-
-  /**
-   * Throws an exception indicating that this action is not a move action.
-   *
-   * @param target The target of the move action.
-   * @param source The unit attempting to move.
-   */
-  override def doMoveByUnit(target: Target, source: Units): Unit = {
-    throw Exception("This action is not the move action")
-  }
+  override def doActionByEnemies(target: Target, source: Enemy): Unit = CantDoSpell()
 }

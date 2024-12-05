@@ -1,7 +1,7 @@
 package model.usable.weapons.magic
 
 import model.units.characters.ICharacter
-import model.units.characters.magic.{BlackMagician, WhiteWizard}
+import model.units.characters.magic.{BlackMage, WhiteMage}
 import model.units.characters.normal.{Archer, Knight, Thief}
 
 /**
@@ -16,7 +16,7 @@ import model.units.characters.normal.{Archer, Knight, Thief}
  * @param usable_id The unique identifier for the staff.
  * @param magic_attack The magical attack power of the staff.
  */
-class Staff(name: String, attack: Int, weight: Int, owner: Option[ICharacter], usable_id: Int, magic_attack: Int) extends MagicWeapon(name, attack, weight, owner, usable_id, magic_attack) {
+class Staff(name: String, attack: Int, weight: Int, magic_attack: Int, owner: Option[ICharacter], usable_id: Int) extends MagicWeapon(name, attack, weight, magic_attack, owner, usable_id) {
 
   /**
    * Throws an exception indicating that a Knight cannot equip the staff.
@@ -40,7 +40,7 @@ class Staff(name: String, attack: Int, weight: Int, owner: Option[ICharacter], u
    * Sets the staff for a White Wizard.
    * @param source The White Wizard equipping the staff.
    */
-  override def SetWeaponByWhiteWizard(source: WhiteWizard): Unit = {
+  override def SetWeaponByWhiteWizard(source: WhiteMage): Unit = {
     setOwner(source)
     source.setWeapon(this)
   }
@@ -49,7 +49,7 @@ class Staff(name: String, attack: Int, weight: Int, owner: Option[ICharacter], u
    * Sets the staff for a Black Magician.
    * @param source The Black Magician equipping the staff.
    */
-  override def SetWeaponByBlackMagician(source: BlackMagician): Unit = {
+  override def SetWeaponByBlackMagician(source: BlackMage): Unit = {
     setOwner(source)
     source.setWeapon(this)
   }

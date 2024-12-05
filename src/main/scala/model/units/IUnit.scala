@@ -2,13 +2,14 @@ package model.units
 
 import api.{GameObject, Source, Target}
 import model.actions.IAction
+import model.observer.AbstractSubject
 import model.panel.Panels
 
 /**
  * Trait representing a unit in the game.
  * A unit is a game object that can act as both a source and a target of actions.
  */
-trait Units extends GameObject with Source with Target {
+trait IUnit extends AbstractSubject[IUnit] with GameObject with Source with Target {
   /**
    * The current health points of the unit.
    */
@@ -120,13 +121,6 @@ trait Units extends GameObject with Source with Target {
   def getPanel: Option[Panels]
 
   /**
-   * Gets the actions available to the unit.
-   *
-   * @return A vector of actions available to the unit.
-   */
-  def getActions: Vector[IAction]
-
-  /**
    * Sets the health points of the unit.
    *
    * @param h The new health points of the unit.
@@ -153,11 +147,4 @@ trait Units extends GameObject with Source with Target {
    * @param p An option containing the new panel for the unit.
    */
   def setPanel(p: Option[Panels]): Unit
-
-  /**
-   * Sets the actions available to the unit.
-   *
-   * @param a A vector of new actions available to the unit.
-   */
-  def setActions(a: Vector[IAction]): Unit
 }

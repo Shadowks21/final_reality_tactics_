@@ -1,5 +1,5 @@
 package model.usable.potions
-import model.units.Units
+import model.units.IUnit
 import model.units.characters.ICharacter
 import model.units.characters.magic.IMagicCharacter
 
@@ -18,7 +18,7 @@ class Healing(name: String, usable_id: Int) extends AbstractPotion(name, usable_
    *
    * @param source The magic character consuming the potion.
    */
-  override def ConsumePotionMagicCharacter(source: IMagicCharacter): Unit = 
+  override def ConsumePotionMagicCharacter(source: IMagicCharacter): Unit =
     source.setHp((source.getMaxHp * 0.20).toInt + source.getUnitHp)
 
   /**
@@ -26,6 +26,6 @@ class Healing(name: String, usable_id: Int) extends AbstractPotion(name, usable_
    *
    * @param source The unit consuming the potion.
    */
-  override def ConsumePotionUnits(source: Units): Unit = 
+  override def ConsumePotionUnits(source: IUnit): Unit =
     source.setHp((source.getMaxHp * 0.20).toInt + source.getUnitHp)
 }

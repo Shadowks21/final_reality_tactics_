@@ -1,10 +1,12 @@
-package model.actions.withusable
+package model.actions.withoutusable
+
 import api.Target
+import model.actions.withusable.ActionWithUsable
 import model.exceptions.NotWeaponEquipped
 import model.units.characters.ICharacter
-import model.units.{Enemies, Units}
-import model.units.characters.magic.{BlackMagician, WhiteWizard}
+import model.units.characters.magic.{BlackMage, WhiteMage}
 import model.units.characters.normal.{Archer, Knight, Thief}
+import model.units.{Enemy, IUnit}
 
 /** Represents an attack action in the game. Extends the ActionWithUsable class,
   * inheriting its behavior for managing usable objects, such as weapons or
@@ -15,7 +17,7 @@ import model.units.characters.normal.{Archer, Knight, Thief}
   * @param action_id
   *   The unique identifier for the attack action.
   */
-class Attack(name: String, action_id: Int) extends ActionWithUsable(name, action_id) {
+class Attack(name: String, action_id: Int) extends ActionWithOutUsable(name, action_id) {
 
   /** Checks if the source character has a weapon equipped. Throws a
     * NotWeaponEquipped exception if no weapon is equipped.
@@ -51,7 +53,7 @@ class Attack(name: String, action_id: Int) extends ActionWithUsable(name, action
     * @param source
     *   The enemies performing the attack.
     */
-  override def doActionByEnemies(target: Target, source: Enemies): Unit =
+  override def doActionByEnemies(target: Target, source: Enemy): Unit =
     target.receiveAttack(source)
 
   /** Performs an attack action by a knight on a target. Ensures the knight has
@@ -105,7 +107,7 @@ class Attack(name: String, action_id: Int) extends ActionWithUsable(name, action
     */
   override def doActionByWhiteWizard(
       target: Target,
-      source: WhiteWizard
+      source: WhiteMage
   ): Unit = AttackByCharacters(target, source)
 
   /** Performs an attack action by a black magician on a target. Ensures the
@@ -120,6 +122,15 @@ class Attack(name: String, action_id: Int) extends ActionWithUsable(name, action
     */
   override def doActionByBlackMagician(
       target: Target,
-      source: BlackMagician
+      source: BlackMage
   ): Unit = AttackByCharacters(target, source)
+
+  /**
+   * Throw an exception because the attack action is not a move action.                                     
+   * @param target The target of the move action.
+   * @param source The unit attempting to move.
+   */
+  override def doMoveByUnit(target: Target, source: IUnit): Unit = {
+    throw new Exception("This action is not the move action")
+  }
 }

@@ -2,8 +2,11 @@ package model.units
 
 import api.Target
 import model.actions.IAction
+import model.actions.withoutusable.{Attack, Move}
 import model.units.characters.magic.IMagicCharacter
 import util.Json.{*, given}
+
+import java.util.Objects
 
 /**
  * Class Enemies. Represents the Enemies of the game.
@@ -14,7 +17,7 @@ import util.Json.{*, given}
  * @param weight The weight of the Unit.
  * @param unit_id The id of the Unit.
  */
-class Enemies(name: String, hp: Int, defense: Int, private val attack: Int, weight: Int, unit_id: Int)
+class Enemy(name: String, hp: Int, defense: Int, weight: Int, private val attack: Int, unit_id: Int)
   extends AbstractUnit(name, hp, defense, weight, unit_id) {
   
   /**
@@ -29,13 +32,21 @@ class Enemies(name: String, hp: Int, defense: Int, private val attack: Int, weig
    */
   override def getAttack: Int = attack
 
+  /** 
+   * Performs the enemy receiving the purification spell.
+   * @param source The magic character performing the purification action.
+   */
   override def receivePurification(source: IMagicCharacter): Unit = {
     positiveHP()
     setHp(this.getUnitHp - (this.getUnitHp * 0.15).toInt - (source.getCurrentMD >> 1))
     source.setMana(source.getCharacterMana - 25)
     if (source.getUsedPowerUp) source.resetMD()
   }
-
+  
+  /**
+   * Throws an exception because an enemy can't receive the Recovery spell.
+   * @param source The magic character performing the recovery action.
+   */
   override def receiveRecovery(source: IMagicCharacter): Unit = DD_exceptionsTarget()
 
   /**
@@ -49,15 +60,26 @@ class Enemies(name: String, hp: Int, defense: Int, private val attack: Int, weig
     "id" -> id,
     "attributes" -> JsArr(
       JsObj("name" -> "name", "value" -> name),
-      JsObj("hp" -> "hp", "value" -> hp),
-      JsObj("defense" -> "defense", "value" -> defense),
-      JsObj("attack" -> "attack", "value" -> attack),
-      JsObj("weight" -> "weight", "value" -> weight))
+      JsObj("name" -> "hp", "value" -> hp),
+      JsObj("name" -> "defense", "value" -> defense),
+      JsObj("name" -> "attack", "value" -> attack),
+      JsObj("name" -> "weight", "value" -> weight)),
+    "img" -> s"$name.gif"
   )
 
+  /**
+   * Creates a unique hash code for the Enemies based on his name, health points, defense points, attack points, weight and his unit id.
+   *  @return The generated hash code of the enemy.
+   */
+  override def hashCode: Int = Objects.hash(name, hp, defense, attack, weight, unit_id)
+  
   override def doAction(action: IAction, target: Target): Unit = {
     positiveHP()
     action.doActionByEnemies(target, this)
   }
-  
+
+  /**
+   * Getter of the actions that the Enemies can perform.
+   */
+  override val actions: List[IAction] = List(Move("Move", 2), Attack("Attack", 4))
 }

@@ -1,6 +1,6 @@
 package model.usable.weapons
 
-import model.units.Units
+import model.units.IUnit
 import model.units.characters.ICharacter
 import model.units.characters.magic.IMagicCharacter
 import model.usable.AbstractUsable
@@ -18,8 +18,7 @@ import java.util.Objects
  * @param weight The weight of the weapon.
  * @param usable_id The unique identifier for the weapon.
  */
-abstract class AbstractWeapon(name: String, protected val attack: Int, protected val weight: Int, protected var owner: Option[ICharacter],
-                              usable_id: Int)
+abstract class AbstractWeapon(name: String, protected val attack: Int, protected val weight: Int, protected var owner: Option[ICharacter], usable_id: Int)
   extends AbstractUsable(name, usable_id) with Weapon {
   
   /**
@@ -58,24 +57,6 @@ abstract class AbstractWeapon(name: String, protected val attack: Int, protected
       JsObj("weight" -> "weight", "value" -> weight)
     )
   )
-
-  /**
-   * Computes the hash code for the weapon based on its attributes.
-   * @return The computed hash code.
-   */
-  override def hashCode(): Int = Objects.hash(name, attack, weight, owner, usable_id)
-
-  /**
-   * Checks equality between this weapon and another object.
-   * @param obj The object to compare with.
-   * @return True if the object is a weapon and has the same attributes, otherwise false.
-   */
-  override def equals(obj: Any): Boolean = {
-    obj match {
-      case m: Weapon => m.## == this.##
-      case _ => false
-    }
-  }
   
   /**
    * Throws an exception indicating that the unit cannot equip the chosen weapon.
@@ -97,6 +78,6 @@ abstract class AbstractWeapon(name: String, protected val attack: Int, protected
    * @param source The unit attempting to consume the potion.
    * @throws NotTargetForThisAction if the action is not valid for the target.
    */
-  override def ConsumePotionUnits(source: Units): Unit = DD_exceptionsTarget()
+  override def ConsumePotionUnits(source: IUnit): Unit = DD_exceptionsTarget()
 }
 

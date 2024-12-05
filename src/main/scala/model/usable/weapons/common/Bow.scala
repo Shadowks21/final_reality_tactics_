@@ -1,7 +1,7 @@
 package model.usable.weapons.common
 
 import model.units.characters.ICharacter
-import model.units.characters.magic.{BlackMagician, WhiteWizard}
+import model.units.characters.magic.{BlackMage, WhiteMage}
 import model.units.characters.normal.{Archer, Knight, Thief}
 import model.usable.weapons.AbstractWeapon
 
@@ -46,7 +46,7 @@ class Bow(name: String, attack: Int, weight: Int, owner: Option[ICharacter], usa
    * Sets the weapon for a White Wizard.
    * @param source The white wizard setting the weapon.
    */
-  override def SetWeaponByWhiteWizard(source: WhiteWizard): Unit = {
+  override def SetWeaponByWhiteWizard(source: WhiteMage): Unit = {
     setOwner(source)
     source.setWeapon(this)
   }
@@ -55,6 +55,6 @@ class Bow(name: String, attack: Int, weight: Int, owner: Option[ICharacter], usa
    * Throws an exception indicating that a Black Magician cannot equip the weapon.
    * @param source The black magician setting the weapon.
    */
-  override def SetWeaponByBlackMagician(source: BlackMagician): Unit = cantEquipWeapon()
+  override def SetWeaponByBlackMagician(source: BlackMage): Unit = cantEquipWeapon()
 }
 

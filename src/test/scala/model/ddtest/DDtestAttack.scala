@@ -46,7 +46,7 @@ class DDtestAttack extends DDtest {
     assertEquals(whitewizard.getUnitHp, 30)
   }
   
-  test("Attack whit BlackMagician") {
+  test("Attack whit BlackMage") {
     blackmagician.doAction(setweapon, staff)
     blackmagician.doAction(attack, enemies)
     assertEquals(enemies.getUnitHp, 30)
@@ -60,7 +60,7 @@ class DDtestAttack extends DDtest {
     assertEquals(whitewizard.getUnitHp, 30)
   }
   
-  test("Attack whit WhiteWizard") {
+  test("Attack whit WhiteMage") {
     whitewizard.doAction(setweapon, wand)
     whitewizard.doAction(attack, enemies)
     assertEquals(enemies.getUnitHp, 30)

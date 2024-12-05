@@ -1,6 +1,7 @@
 package model.units.characters.magic
 
 import model.units.characters.AbstractCharacter
+import model.usable.weapons.magic.IMagicWeapon
 import util.Json.{*, given}
 
 import java.util.Objects
@@ -16,7 +17,7 @@ import java.util.Objects
  * @param unit_id The unique identifier of the unit.
  * @param mana The mana points of the magical character.
  */
-abstract class MagicCharacter(name: String, hp: Int, defense: Int, weight: Int, unit_id: Int, var mana: Int)
+abstract class MagicCharacter(name: String, hp: Int, defense: Int, weight: Int, var mana: Int, unit_id: Int)
   extends AbstractCharacter(name, hp, defense, weight, unit_id) with IMagicCharacter {
 
   /**
@@ -80,7 +81,11 @@ abstract class MagicCharacter(name: String, hp: Int, defense: Int, weight: Int, 
    * Resets the magic damage to the weapon's mana value and sets usedPowerUp to false.
    */
   def resetMD(): Unit = {
-    current_magicDamage = weapon.get.getWeaponMana
+    val weaponUsed = weapon.get
+    weaponUsed match {
+      case weaponUsed: IMagicWeapon => current_magicDamage = weaponUsed.getMagicAttack
+      case _ =>
+    }
     usedPowerUp = false
   }
   
@@ -94,10 +99,10 @@ abstract class MagicCharacter(name: String, hp: Int, defense: Int, weight: Int, 
       "id" -> id,
       "attributes" -> JsArr(
         JsObj("name" -> "name", "value" -> name),
-        JsObj("hp" -> "hp", "value" -> hp),
-        JsObj("defense" -> "defense", "value" -> defense),
-        JsObj("weight" -> "weight", "value" -> weight),
-        JsObj("mana" -> "mana", "value" -> mana)),
+        JsObj("name" -> "hp", "value" -> hp),
+        JsObj("name" -> "defense", "value" -> defense),
+        JsObj("name" -> "weight", "value" -> weight),
+        JsObj("name" -> "mana", "value" -> mana)),
       "img" -> s"$name.gif"
     )
   }
@@ -113,5 +118,7 @@ abstract class MagicCharacter(name: String, hp: Int, defense: Int, weight: Int, 
    * @return A string containing the name, health points, defense, weight, and mana of the character.
    */
   override def toString: String = s"Name: $name, Hp: $hp, Defense: $defense, Weight: $weight, Mana: $mana"
+  
+  
 }
 

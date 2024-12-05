@@ -2,7 +2,7 @@ package model.usable.weapons.common
 
 import api.Target
 import model.units.characters.ICharacter
-import model.units.characters.magic.{BlackMagician, WhiteWizard}
+import model.units.characters.magic.{BlackMage, WhiteMage}
 import model.units.characters.normal.{Archer, Knight, Thief}
 import model.usable.weapons.AbstractWeapon
 
@@ -49,12 +49,12 @@ class Sword(name: String, attack: Int, weight: Int, owner: Option[ICharacter], u
    * Throws an exception indicating that a White Wizard cannot equip this weapon.
    * @param source The White Wizard attempting to equip the weapon.
    */
-  override def SetWeaponByWhiteWizard(source: WhiteWizard): Unit = cantEquipWeapon()
+  override def SetWeaponByWhiteWizard(source: WhiteMage): Unit = cantEquipWeapon()
   
   /**
    * Throws an exception indicating that a Black Magician cannot equip this weapon.
    * @param source The Black Magician attempting to equip the weapon.
    */
-  override def SetWeaponByBlackMagician(source: BlackMagician): Unit = cantEquipWeapon()
+  override def SetWeaponByBlackMagician(source: BlackMage): Unit = cantEquipWeapon()
 }
 

@@ -1,7 +1,7 @@
 package model.actions.withusable
 import api.Target
-import model.units.Enemies
-import model.units.characters.magic.{BlackMagician, WhiteWizard}
+import model.units.Enemy
+import model.units.characters.magic.{BlackMage, WhiteMage}
 import model.units.characters.normal.{Archer, Knight, Thief}
 
 /**
@@ -19,7 +19,7 @@ class ConsumePotion(name: String, action_id: Int) extends ActionWithUsable(name,
    * @param target The target of the action.
    * @param source The enemies performing the action.
    */
-  override def doActionByEnemies(target: Target, source: Enemies): Unit = target.ConsumePotionUnits(source)
+  override def doActionByEnemies(target: Target, source: Enemy): Unit = target.ConsumePotionUnits(source)
 
   /**
    * Performs the action of consuming a potion by a knight.
@@ -51,7 +51,7 @@ class ConsumePotion(name: String, action_id: Int) extends ActionWithUsable(name,
    * @param target The target of the action.
    * @param source The white wizard performing the action.
    */
-  override def doActionByWhiteWizard(target: Target, source: WhiteWizard): Unit = target.ConsumePotionMagicCharacter(source)
+  override def doActionByWhiteWizard(target: Target, source: WhiteMage): Unit = target.ConsumePotionMagicCharacter(source)
 
   /**
    * Performs the action of consuming a potion by a black magician.
@@ -59,7 +59,7 @@ class ConsumePotion(name: String, action_id: Int) extends ActionWithUsable(name,
    * @param target The target of the action.
    * @param source The black magician performing the action.
    */
-  override def doActionByBlackMagician(target: Target, source: BlackMagician): Unit = target.ConsumePotionMagicCharacter(source)
+  override def doActionByBlackMagician(target: Target, source: BlackMage): Unit = target.ConsumePotionMagicCharacter(source)
 }
 
 

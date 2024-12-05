@@ -1,7 +1,7 @@
 package model.usable.potions
 
 import model.exceptions.NotSourceForThisAction
-import model.units.characters.magic.{BlackMagician, WhiteWizard}
+import model.units.characters.magic.{BlackMage, WhiteMage}
 import model.units.characters.normal.{Archer, Knight, Thief}
 import model.usable.AbstractUsable
 import util.Json.{*, given}
@@ -21,7 +21,10 @@ abstract class AbstractPotion(name: String, usable_id: Int) extends AbstractUsab
    * Converts the potion object to a JSON representation.
    * @return A JSON object containing the id and name of the potion.
    */
-  override def toJson: JsObj = JsObj("id" -> id, "name" -> name)
+  override def toJson: JsObj = JsObj(
+    "id" -> id,
+    "name" -> name
+  )
 
   /**
    * Computes the hash code for the potion based on its attributes.
@@ -52,7 +55,7 @@ abstract class AbstractPotion(name: String, usable_id: Int) extends AbstractUsab
    * Throws an exception indicating that a potion is not a weapon that a White Wizard can set.
    * @param source The White Wizard attempting to set the weapon.
    */
-  override def SetWeaponByWhiteWizard(source: WhiteWizard): Unit = DD_exceptionsTarget()
+  override def SetWeaponByWhiteWizard(source: WhiteMage): Unit = DD_exceptionsTarget()
   
   /**
    * Throws an exception indicating that a potion is not a weapon that a Archer can set.
@@ -76,5 +79,5 @@ abstract class AbstractPotion(name: String, usable_id: Int) extends AbstractUsab
    * Throws an exception indicating that a potion is not a weapon that a Black Magician can set.
    * @param source The Black Magician attempting to set the weapon.
    */
-  override def SetWeaponByBlackMagician(source: BlackMagician): Unit = DD_exceptionsTarget()
+  override def SetWeaponByBlackMagician(source: BlackMage): Unit = DD_exceptionsTarget()
 }

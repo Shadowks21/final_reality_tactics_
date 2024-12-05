@@ -8,7 +8,7 @@ trait Source extends GameObject {
   protected val name: String
 
   /** The actions that the source can perform. */
-  var actions: Vector[IAction]
+  val actions: List[IAction]
 
   /** Finds an action by its id. */
   def findActionById(id: String): Option[IAction]
